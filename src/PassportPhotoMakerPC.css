@@ -1633,3 +1633,6 @@
    transform:scale(var(--ipm-preview-zoom,1));transform-origin:center;transition:transform .12s ease;
  }
 }
+
+.ipm-pc-edition .ipm-crop-output-frame {display:flex;align-items:center;justify-content:center}
+.ipm-pc-edition .ipm-crop-output-frame>span {padding:5px;text-align:center;color:#7f8d83;font-size:8px;line-height:1.35}
