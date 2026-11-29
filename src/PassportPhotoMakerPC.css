@@ -1076,3 +1076,226 @@
  .ipm-pc-edition .ipm-preview-panel>.ipm-preview-bg,
  .ipm-pc-edition .ipm-crop-stage,.ipm-pc-edition .ipm-sheet-scroll{min-height:300px!important}
 }
+
+
+/* Studio-first desktop redesign: compact controls, maximum working canvas,
+   graphite workspace and cool electric-blue action accents. */
+@media (min-width: 901px) {
+  .ipm-pc-edition {
+    --studio-bg: #111820;
+    --studio-panel: #1b2631;
+    --studio-panel-2: #202d39;
+    --studio-line: #344351;
+    --studio-text: #e8f0f6;
+    --studio-muted: #9aabb9;
+    --studio-accent: #49b9e8;
+    --studio-accent-strong: #168dc4;
+    min-height: 100vh !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: var(--studio-bg) !important;
+    color: var(--studio-text) !important;
+  }
+  .ipm-pc-edition .ipm-head {
+    flex: 0 0 48px !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    padding: 0 20px !important;
+    background: #0b1118 !important;
+    border-bottom: 1px solid #273541 !important;
+  }
+  .ipm-pc-edition .ipm-brand>span {
+    width: 30px !important;height: 30px !important;border-radius: 8px !important;
+    background: #173d51 !important;color: #65d0ff !important;
+  }
+  .ipm-pc-edition .ipm-brand small { color: #a9bac7 !important;font-size: 9px !important; }
+  .ipm-pc-edition .ipm-back {
+    min-height: 30px !important;padding: 6px 10px !important;
+    background: #17232e !important;border: 1px solid #344553 !important;
+    color: #dce8f0 !important;border-radius: 7px !important;
+  }
+  .ipm-pc-edition .ipm-local { color: #72d7b0 !important; }
+  .ipm-pc-edition .ipm-pc-toolbar {
+    flex: 0 0 46px !important;min-height: 46px !important;height: 46px !important;
+    padding: 5px 18px !important;background: #17222c !important;
+    border-bottom: 1px solid #34424e !important;
+  }
+  .ipm-pc-edition .ipm-pc-toolbar-brand b { color: #e8f3fa !important;font-size: 11px !important; }
+  .ipm-pc-edition .ipm-pc-toolbar-brand span {
+    background: #203c4d !important;color: #78d4fb !important;
+    border: 1px solid #31556a !important;
+  }
+  .ipm-pc-edition .ipm-pc-toolbar-actions { gap: 6px !important; }
+  .ipm-pc-edition .ipm-pc-toolbar-actions button {
+    min-height: 30px !important;padding: 5px 9px !important;
+    background: #202e39 !important;border: 1px solid #3a4b59 !important;
+    color: #dce8ef !important;border-radius: 6px !important;
+  }
+  .ipm-pc-edition .ipm-pc-toolbar-actions button:hover:not(:disabled) {
+    background: #25475a !important;border-color: #4a9fc3 !important;
+  }
+  .ipm-pc-edition .ipm-pc-toolbar-actions button:disabled { opacity: .35 !important; }
+  .ipm-pc-edition .ipm-wrap {
+    flex: 1 1 auto !important;min-height: 0 !important;width: 100% !important;
+    max-width: none !important;margin: 0 !important;
+    padding: 8px 10px 8px !important;
+    display: grid !important;
+    grid-template-columns: 252px minmax(0,1fr) !important;
+    grid-template-rows: 0 38px minmax(0,1fr) auto !important;
+    gap: 8px 10px !important;
+    overflow: hidden !important;background: #111820 !important;
+  }
+  .ipm-pc-edition .ipm-intro {
+    display: none !important;
+  }
+  .ipm-pc-edition .ipm-steps {
+    grid-column: 1 / -1 !important;grid-row: 2 !important;
+    min-height: 38px !important;height: 38px !important;margin: 0 !important;
+    padding: 3px !important;gap: 4px !important;
+    background: #1b2732 !important;border: 1px solid #344452 !important;
+    border-radius: 7px !important;box-shadow: none !important;
+    overflow: hidden !important;
+  }
+  .ipm-pc-edition .ipm-steps button {
+    min-width: 0 !important;min-height: 30px !important;height: 30px !important;
+    padding: 3px 10px !important;gap: 7px !important;
+    justify-content: flex-start !important;border-radius: 5px !important;
+    color: #b4c3ce !important;font-size: 10px !important;
+  }
+  .ipm-pc-edition .ipm-steps button span {
+    width: 21px !important;height: 21px !important;flex-basis: 21px !important;
+    border-radius: 5px !important;background: #2b3b48 !important;color: #c5d3dd !important;
+  }
+  .ipm-pc-edition .ipm-steps button.active {
+    color: #f2faff !important;background: #17415a !important;
+    border-color: #2d779c !important;
+  }
+  .ipm-pc-edition .ipm-steps button.active span,
+  .ipm-pc-edition .ipm-steps button.done span {
+    color: #07141c !important;background: #61c8f2 !important;
+  }
+  .ipm-pc-edition .ipm-grid,
+  .ipm-pc-edition .ipm-sheet-grid {
+    grid-column: 1 / -1 !important;grid-row: 3 !important;
+    min-height: 0 !important;height: 100% !important;width: 100% !important;
+    grid-template-columns: 252px minmax(0,1fr) !important;
+    gap: 10px !important;align-items: stretch !important;
+  }
+  .ipm-pc-edition .ipm-sheet-grid {
+    grid-template-columns: 252px minmax(0,1fr) !important;
+  }
+  .ipm-pc-edition .ipm-panel {
+    min-width: 0 !important;min-height: 0 !important;height: 100% !important;
+    padding: 13px !important;background: var(--studio-panel) !important;
+    color: var(--studio-text) !important;border: 1px solid var(--studio-line) !important;
+    border-radius: 8px !important;box-shadow: none !important;
+  }
+  .ipm-pc-edition .ipm-control-panel,
+  .ipm-pc-edition .ipm-controls {
+    overflow: auto !important;overscroll-behavior: contain !important;
+    scrollbar-width: thin !important;scrollbar-color: #526575 #1b2631 !important;
+    border-top: 2px solid var(--studio-accent) !important;
+  }
+  .ipm-pc-edition .ipm-preview-panel,
+  .ipm-pc-edition .ipm-sheet-panel {
+    min-width: 0 !important;overflow: hidden !important;
+    display: flex !important;flex-direction: column !important;
+    border-top: 2px solid #637b8c !important;
+    background: #1a2530 !important;
+  }
+  .ipm-pc-edition .ipm-title b { color: #eaf3f8 !important;font-size: 12px !important; }
+  .ipm-pc-edition .ipm-title small,
+  .ipm-pc-edition .ipm-field,
+  .ipm-pc-edition .ipm-fields label { color: #9eafbb !important; }
+  .ipm-pc-edition .ipm-fields input,
+  .ipm-pc-edition .ipm-fields select,
+  .ipm-pc-edition .ipm-field select {
+    background: #111b24 !important;color: #e6f0f6 !important;
+    border: 1px solid #40515f !important;
+  }
+  .ipm-pc-edition .ipm-presets button {
+    background: #202e39 !important;border-color: #3b4b58 !important;color: #dce8ef !important;
+  }
+  .ipm-pc-edition .ipm-presets button.selected {
+    background: #173e54 !important;border-color: #48a9d5 !important;color: #f1faff !important;
+  }
+  .ipm-pc-edition .ipm-presets small { color: #9eb1be !important; }
+  .ipm-pc-edition .ipm-upload {
+    min-height: 132px !important;margin-bottom: 14px !important;
+    background: #152c3a !important;border: 1px dashed #4389a9 !important;
+    color: #72d4fa !important;
+  }
+  .ipm-pc-edition .ipm-upload b { color: #e8f7ff !important; }
+  .ipm-pc-edition .ipm-upload small { color: #a7c5d4 !important; }
+  .ipm-pc-edition .ipm-uploaded {
+    background: #202e39 !important;border-color: #3c4d5b !important;color: #e9f2f7 !important;
+  }
+  .ipm-pc-edition .ipm-uploaded b { color: #eef7fc !important; }
+  .ipm-pc-edition .ipm-uploaded small { color: #a9bac6 !important; }
+  .ipm-pc-edition .ipm-primary {
+    background: #168fc4 !important;color: #fff !important;border: 1px solid #39b6e8 !important;
+  }
+  .ipm-pc-edition .ipm-secondary {
+    background: #273744 !important;color: #dce9f1 !important;border: 1px solid #465967 !important;
+  }
+  .ipm-pc-edition .ipm-preview-heading {
+    flex: 0 0 auto !important;padding: 7px 10px !important;margin: 0 !important;
+    background: #202e39 !important;border: 1px solid #3b4c59 !important;
+    border-radius: 6px !important;color: #eef6fa !important;
+  }
+  .ipm-pc-edition .ipm-preview-heading small { color: #75c9ec !important;font-size: 8px !important; }
+  .ipm-pc-edition .ipm-preview-heading b { color: #f1f7fa !important;font-size: 12px !important; }
+  .ipm-pc-edition .ipm-preview-heading span { color: #aabdc9 !important;font-size: 10px !important; }
+  .ipm-pc-edition .ipm-preview-zoom {
+    flex: 0 0 auto !important;margin: 5px 0 !important;padding: 3px 7px !important;
+    background: #202e39 !important;border: 1px solid #3b4c59 !important;border-radius: 6px !important;
+    color: #bdcbd5 !important;
+  }
+  .ipm-pc-edition .ipm-preview-zoom button {
+    background: #2a3c49 !important;border: 1px solid #4b606f !important;
+    color: #e7f4fa !important;border-radius: 4px !important;
+  }
+  .ipm-pc-edition .ipm-preview-bg,
+  .ipm-pc-edition .ipm-crop-stage,
+  .ipm-pc-edition .ipm-sheet-scroll {
+    flex: 1 1 0 !important;min-height: 0 !important;height: 100% !important;
+    max-height: none !important;margin: 0 !important;padding: 14px !important;
+    background: #101820 !important;border: 1px solid #354653 !important;
+    border-radius: 6px !important;overflow: auto !important;
+  }
+  .ipm-pc-edition .ipm-preview-bg {
+    display: grid !important;place-items: center !important;
+    background-image: radial-gradient(#344552 1px,transparent 1px) !important;
+    background-size: 18px 18px !important;
+  }
+  .ipm-pc-edition .ipm-photo {
+    max-width: min(100%, 680px) !important;max-height: 100% !important;
+    width: auto !important;height: auto !important;
+    box-shadow: 0 18px 48px #0009 !important;
+  }
+  .ipm-pc-edition .ipm-photo img { max-height: calc(100vh - 190px) !important; }
+  .ipm-pc-edition .ipm-paper {
+    width: min(100%, 850px) !important;max-width: 850px !important;
+    box-shadow: 0 12px 38px #0009 !important;
+  }
+  .ipm-pc-edition .ipm-sheet-foot { color: #aab9c4 !important; }
+  .ipm-pc-edition .ipm-message {
+    grid-column: 1 / -1 !important;grid-row: 4 !important;
+    margin: 0 !important;padding: 6px 10px !important;
+    background: #173c32 !important;color: #a9ead1 !important;
+    border: 1px solid #28634f !important;
+  }
+  .ipm-pc-edition .ipm-footer {
+    grid-column: 1 / -1 !important;grid-row: 5 !important;
+    margin: 0 !important;padding: 3px 2px 0 !important;
+    border-color: #2d3b46 !important;color: #8093a1 !important;
+  }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .ipm-pc-edition .ipm-wrap { padding-top: 5px !important;padding-bottom: 5px !important;gap: 5px 8px !important; }
+  .ipm-pc-edition .ipm-steps { min-height: 32px !important;height: 32px !important; }
+  .ipm-pc-edition .ipm-steps button { min-height: 25px !important;height: 25px !important; }
+  .ipm-pc-edition .ipm-panel { padding: 9px !important; }
+}
