@@ -113,7 +113,6 @@ export default function CardCoverMaker({hi,onBack}:{hi:boolean;onBack:()=>void})
    .cc-artboard{flex:none!important;transform-origin:top left!important}
    .cc-section{padding-bottom:13px!important;margin-bottom:13px!important}
   }
-`}
   /* Premium workspace pass — visual-only; preserves all existing tool controls and behavior */
   .card-cover-studio{width:100%;left:auto;min-height:100vh;padding:clamp(16px,2vw,30px);gap:18px;color:#edf5ff;background:radial-gradient(ellipse at 12% 0%,#174c78 0%,transparent 38%),radial-gradient(ellipse at 95% 12%,#42266f 0%,transparent 32%),linear-gradient(145deg,#071426 0%,#0b1930 48%,#11152c 100%)}
   .card-cover-studio .cc-head{position:relative;overflow:hidden;padding:20px 22px;border:1px solid #ffffff24;border-radius:22px;background:linear-gradient(115deg,#142e50ed,#182344e8 58%,#32245bea);box-shadow:0 18px 50px #0005}
@@ -154,7 +153,7 @@ export default function CardCoverMaker({hi,onBack}:{hi:boolean;onBack:()=>void})
   @media(max-width:1050px){.card-cover-studio .cc-workspace{grid-template-columns:minmax(290px,36%) minmax(0,1fr)}}
   @media(max-width:820px){.card-cover-studio{padding:12px;min-height:100vh}.card-cover-studio .cc-head{padding:15px;gap:10px}.card-cover-studio .cc-workspace{grid-template-columns:minmax(0,1fr);gap:12px}.card-cover-studio .cc-controls,.card-cover-studio .cc-preview{height:auto;min-height:0}.card-cover-studio .cc-controls{max-height:none;overflow:visible}.card-cover-studio .cc-preview{min-height:460px}.card-cover-studio .cc-canvas-wrap{min-height:360px;padding:18px}.card-cover-studio .cc-head-actions{width:100%}.card-cover-studio .cc-head-actions .cc-action{flex:1;justify-content:center}}
   @media print{.card-cover-studio{background:#fff!important;color:#172033!important;padding:0!important}.card-cover-studio .cc-head,.card-cover-studio .cc-controls,.card-cover-studio .cc-preview-head{display:none!important}.card-cover-studio .cc-preview{height:auto!important;min-height:0!important;border:0!important;box-shadow:none!important;background:#fff!important}.card-cover-studio .cc-canvas-wrap{padding:0!important;background:#fff!important}}
-
+`}
   </style>
   <header className="cc-head"><button className="cc-back-btn" onClick={onBack}><ArrowLeft size={17}/>{hi?'वापस':'Back'}</button><div className="cc-head-copy"><h1>{hi?'प्रीमियम कार्ड कवर मेकर':'Premium Card Cover Maker'}</h1><p>{hi?'डिज़ाइन चुनें, अपनी जानकारी जोड़ें और कटिंग-फोल्ड गाइड के साथ प्रिंट करें':'Choose a design, personalize every detail and print with cut & fold guides'}</p></div><div className="cc-head-actions"><button className="cc-action" onClick={reset}><RotateCcw size={15}/>{hi?'रीसेट':'Reset'}</button><button className="cc-action primary" onClick={print}><Printer size={15}/>{hi?'प्रिंट / PDF':'Print / PDF'}</button></div></header>
   <div className="cc-workspace">
