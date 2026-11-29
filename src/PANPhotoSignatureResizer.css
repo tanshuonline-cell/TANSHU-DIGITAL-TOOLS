@@ -56,3 +56,18 @@
  .panrs-preview{padding:12px}
  .panrs-stage{padding:18px;min-height:clamp(400px,calc(100vh - 250px),620px)}
 }
+
+/* The generic tool-page wrapper caps every direct child at 640px. This full-screen workspace must opt out of that cap. */
+.tool-page-panel.pan-photo-signature-tool-panel{
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ padding:0!important;
+ overflow:hidden!important;
+}
+.tool-page-panel.pan-photo-signature-tool-panel>.panrs-page{
+ width:100vw!important;
+ max-width:none!important;
+ min-width:0!important;
+ height:100dvh!important;
+ max-height:none!important;
+}
