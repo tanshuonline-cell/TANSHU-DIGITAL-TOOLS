@@ -1621,3 +1621,8 @@
   .ipm-pc-edition .ipm-crop-output-frame {width:44px;overflow:hidden;border:1px solid #d7e0d9}
   .ipm-pc-edition .ipm-crop-output-frame img {width:100%;height:100%;object-fit:cover}
 }
+
+@media (min-width:901px) {
+ .ipm-pc-edition .ipm-crop-image-wrap {overflow:visible!important}
+ .ipm-pc-edition .ipm-crop-selection {overflow:visible}
+}
