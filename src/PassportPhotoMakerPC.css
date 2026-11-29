@@ -1719,3 +1719,18 @@
 @media (max-width:900px) {
  .ipm-pc-edition .ipm-bg-photo-frame {width:min(100%,300px)!important;height:auto!important;max-height:48vh!important;max-width:100%!important;aspect-ratio:var(--ipm-bg-photo-ratio, 35 / 45)}
 }
+
+
+/* The compare wipe reveals the two versions as the scan line sweeps, then rests at centre. */
+.ipm-pc-edition .ipm-bg-compare-original {animation:ipm-bg-compare-original-reveal 3.8s cubic-bezier(.35,.05,.2,1) 1 both}
+.ipm-pc-edition .ipm-bg-compare-removed {animation:ipm-bg-compare-removed-reveal 3.8s cubic-bezier(.35,.05,.2,1) 1 both}
+@keyframes ipm-bg-compare-original-reveal {
+ 0%,48%{clip-path:inset(0 0 0 0)}
+ 22%,74%{clip-path:inset(0 100% 0 0)}
+ 100%{clip-path:inset(0 50% 0 0)}
+}
+@keyframes ipm-bg-compare-removed-reveal {
+ 0%,48%{clip-path:inset(0 0 0 100%)}
+ 22%,74%{clip-path:inset(0 0 0 0)}
+ 100%{clip-path:inset(0 0 0 50%)}
+}
