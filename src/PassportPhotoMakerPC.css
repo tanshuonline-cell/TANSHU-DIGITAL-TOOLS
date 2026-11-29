@@ -1710,3 +1710,12 @@
  .ipm-pc-edition .ipm-bg-preview-footer {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;color:#9fb0bb;font-size:8px}
  .ipm-pc-edition .ipm-bg-preview-footer button {padding:7px 10px;border:1px solid #2b9a70;border-radius:6px;background:#174d3c;color:#d9fff0;font-size:9px;font-weight:800}
 }
+
+
+/* Give the background preview frame intrinsic dimensions while keeping the selected crop ratio. */
+@media (min-width:901px) {
+ .ipm-pc-edition .ipm-bg-photo-frame {width:min(100%,400px)!important;height:auto!important;max-height:60vh!important;max-width:100%!important;flex:none!important;aspect-ratio:var(--ipm-bg-photo-ratio, 35 / 45)}
+}
+@media (max-width:900px) {
+ .ipm-pc-edition .ipm-bg-photo-frame {width:min(100%,300px)!important;height:auto!important;max-height:48vh!important;max-width:100%!important;aspect-ratio:var(--ipm-bg-photo-ratio, 35 / 45)}
+}
