@@ -2017,3 +2017,41 @@
  .ipm-pc-edition .ipm-crop-preview-panel>.ipm-preview-heading {height:34px!important;min-height:34px!important;flex-basis:34px!important;padding:3px 8px!important;}
  .ipm-pc-edition .ipm-crop-preview-panel .ipm-preview-heading-actions .ipm-zoom-delete {height:28px!important;min-height:28px!important;width:29px!important;min-width:29px!important;}
 }
+
+
+/* Hide the inherited site/browser scrollbar only while the standalone PC studio is mounted. */
+html:has(.ipm-pc-edition),
+body:has(.ipm-pc-edition) {
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+html:has(.ipm-pc-edition)::-webkit-scrollbar,
+body:has(.ipm-pc-edition)::-webkit-scrollbar {
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
+/* Keep the studio's own vertical scrolling usable without drawing a thick track. */
+.ipm-pc-edition,
+.ipm-pc-edition .ipm-wrap,
+.ipm-pc-edition .ipm-control-panel,
+.ipm-pc-edition .ipm-controls,
+.ipm-pc-edition .ipm-preview-panel,
+.ipm-pc-edition .ipm-crop-stage-new,
+.ipm-pc-edition .ipm-bg-stage,
+.ipm-pc-edition .ipm-signature-stage,
+.ipm-pc-edition .ipm-sheet-scroll {
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+.ipm-pc-edition::-webkit-scrollbar,
+.ipm-pc-edition .ipm-wrap::-webkit-scrollbar,
+.ipm-pc-edition .ipm-control-panel::-webkit-scrollbar,
+.ipm-pc-edition .ipm-controls::-webkit-scrollbar,
+.ipm-pc-edition .ipm-preview-panel::-webkit-scrollbar,
+.ipm-pc-edition .ipm-crop-stage-new::-webkit-scrollbar,
+.ipm-pc-edition .ipm-bg-stage::-webkit-scrollbar,
+.ipm-pc-edition .ipm-signature-stage::-webkit-scrollbar,
+.ipm-pc-edition .ipm-sheet-scroll::-webkit-scrollbar {
+  display:none!important;width:0!important;height:0!important;
+}
