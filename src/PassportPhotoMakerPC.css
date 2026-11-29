@@ -2073,3 +2073,15 @@ body:has(.ipm-pc-edition)::-webkit-scrollbar {
 .ipm-pc-edition .ipm-cutting-mark-overlay{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;overflow:visible!important;pointer-events:none!important;z-index:5!important}
 .ipm-pc-edition .ipm-cutting-mark-overlay path{fill:none!important;stroke:#111!important;stroke-width:.16!important;vector-effect:non-scaling-stroke!important;stroke-linecap:butt!important}
 @media(max-width:520px){.ipm-pc-edition .ipm-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}.ipm-pc-edition .ipm-toolbar button{font-size:9px!important;padding:8px 6px!important}.ipm-pc-edition .ipm-cutting-mark-option,.ipm-pc-edition .ipm-print-quality{padding:9px!important}}
+
+
+/* Compact one-line print / cutting marks / download controls */
+.ipm-pc-edition .ipm-output-compact{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important;width:100%!important;margin:12px 0 6px!important}
+.ipm-pc-edition .ipm-output-compact>button{min-width:0!important;min-height:34px!important;height:34px!important;padding:5px 10px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;font-size:11px!important;line-height:1!important;white-space:nowrap!important;border-radius:7px!important}
+.ipm-pc-edition .ipm-cutting-inline{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;margin:0!important;padding:0 3px!important;min-width:0!important;white-space:nowrap!important;cursor:pointer!important;color:#354238!important;font-size:10px!important;font-weight:700!important}
+.ipm-pc-edition .ipm-cutting-inline input{appearance:none!important;-webkit-appearance:none!important;width:14px!important;height:14px!important;min-width:14px!important;min-height:14px!important;margin:0!important;border:1.5px solid #d44b4b!important;border-radius:3px!important;background:#fff!important;display:grid!important;place-content:center!important;cursor:pointer!important}
+.ipm-pc-edition .ipm-cutting-inline input:checked{background:#d94343!important;border-color:#d94343!important}
+.ipm-pc-edition .ipm-cutting-inline input:checked:after{content:"✓";color:#fff!important;font-size:11px!important;font-weight:900!important;line-height:1!important}
+.ipm-pc-edition .ipm-download-buttons.ipm-print-download-buttons{grid-template-columns:1fr 1fr 1fr!important}
+.ipm-pc-edition .ipm-download-buttons.ipm-print-download-buttons button{min-width:0!important;padding:8px 6px!important;font-size:11px!important}
+@media(max-width:520px){.ipm-pc-edition .ipm-output-compact{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;gap:4px!important}.ipm-pc-edition .ipm-output-compact>button{font-size:9px!important;padding:5px 5px!important}.ipm-pc-edition .ipm-cutting-inline{font-size:9px!important;gap:3px!important}}
