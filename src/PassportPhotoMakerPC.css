@@ -1299,3 +1299,19 @@
   .ipm-pc-edition .ipm-steps button { min-height: 25px !important;height: 25px !important; }
   .ipm-pc-edition .ipm-panel { padding: 9px !important; }
 }
+
+
+/* Toolbar consolidation and desktop full-screen control. */
+@media (min-width: 901px) {
+  .ipm-pc-edition .ipm-head-actions { gap: 8px !important; }
+  .ipm-pc-edition .ipm-fullscreen-toggle {
+    display: inline-flex !important;align-items: center !important;gap: 6px !important;
+    min-height: 30px !important;padding: 6px 10px !important;
+    white-space: nowrap !important;font-size: 10px !important;
+  }
+  .ipm-pc-edition .ipm-pc-toolbar-actions {
+    display: flex !important;align-items: center !important;flex-wrap: wrap !important;
+    justify-content: flex-end !important;gap: 6px !important;
+  }
+  .ipm-pc-edition .ipm-pc-toolbar-actions button { white-space: nowrap !important; }
+}
