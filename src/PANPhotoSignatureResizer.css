@@ -40,3 +40,19 @@
  .panrs-bg-actions button{min-height:42px!important;white-space:normal!important;line-height:1.35!important}
  .panrs-card h3{line-height:1.4!important}
 }
+
+
+/* Desktop preview workspace: give the actual-size crop frame enough room and prevent left-edge clipping. */
+@media (min-width:761px){
+ .panrs-layout{grid-template-columns:minmax(320px,380px) minmax(0,1fr);align-items:stretch}
+ .panrs-preview{min-width:0;min-height:0;overflow-x:hidden}
+ .panrs-preview-top{min-width:0;flex-wrap:wrap}
+ .panrs-stage{flex:1 0 auto;min-width:0;min-height:clamp(420px,calc(100vh - 260px),720px);height:auto;overflow:auto;padding:28px;scrollbar-width:thin}
+ .panrs-paper{max-width:100%;max-height:none}
+ .panrs-crop-frame{flex:0 0 auto;max-width:100%;max-height:none}
+}
+@media (min-width:761px) and (max-width:1100px){
+ .panrs-layout{grid-template-columns:minmax(290px,330px) minmax(0,1fr);gap:10px;padding:10px}
+ .panrs-preview{padding:12px}
+ .panrs-stage{padding:18px;min-height:clamp(400px,calc(100vh - 250px),620px)}
+}
