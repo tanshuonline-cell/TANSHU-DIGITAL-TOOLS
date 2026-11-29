@@ -70,7 +70,7 @@ export default function PassportPhotoMakerPC({hi=false,onBack}:{hi?:boolean;onBa
  const cropUndo=()=>{if(!cropUndoStack.length)return;setCropRedoStack(v=>[{...cropRect},...v]);setCropRect(cropUndoStack[cropUndoStack.length-1]);setCropUndoStack(v=>v.slice(0,-1));};
  const cropRedo=()=>{if(!cropRedoStack.length)return;setCropUndoStack(v=>[...v,{...cropRect}]);setCropRect(cropRedoStack[0]);setCropRedoStack(v=>v.slice(1));};
  const resetCrop=()=>{setCropRect(defaultCropRect());setCropUndoStack(v=>[...v,{...cropRect}]);setCropRedoStack([]);setZoom(1);setOffsetX(0);setOffsetY(0);setPreviewZoom(1);};
- const cropPreviewPosition={objectPosition:(cropRect.x+cropRect.w/2)+'% '+(cropRect.y+cropRect.h/2)+'%'} as React.CSSProperties;
+ const cropPreviewPosition={objectPosition:(cropRect.x/Math.max(.001,100-cropRect.w)*100)+'% '+(cropRect.y/Math.max(.001,100-cropRect.h)*100)+'%'} as React.CSSProperties;
  const onSheetTouchStart=(e:React.TouchEvent<HTMLDivElement>)=>{if(e.touches.length===2){const a=e.touches[0],b=e.touches[1];sheetPinch.current={distance:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),zoom:sheetZoom};}};
  const onSheetTouchMove=(e:React.TouchEvent<HTMLDivElement>)=>{if(!sheetPinch.current||e.touches.length!==2)return;e.preventDefault();const a=e.touches[0],b=e.touches[1],distance=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);setSheetZoom(Math.max(.5,Math.min(2.5,sheetPinch.current.zoom*distance/sheetPinch.current.distance)));};
  const onSheetTouchEnd=(e:React.TouchEvent<HTMLDivElement>)=>{if(e.touches.length<2)sheetPinch.current=null;};
