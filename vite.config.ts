@@ -41,10 +41,10 @@ function previewNoindexPlugin(): Plugin {
           const robotsMetaPattern = /<meta\s+name=(["'])robots\1[^>]*>/i;
           const updatedHtml = robotsMetaPattern.test(html)
             ? html.replace(robotsMetaPattern, robotsTag)
-            : html.replace(/<\/head>/i, \`  \${robotsTag}\n  </head>\`);
+            : html.replace(/<\/head>/i, '  ' + robotsTag + '\n  </head>');
 
           if (updatedHtml === html) {
-            throw new Error(\`Could not safely add preview noindex metadata to \${filePath}\`);
+            throw new Error('Could not safely add preview noindex metadata to ' + filePath);
           }
 
           await writeFile(filePath, updatedHtml, 'utf8');
@@ -59,7 +59,8 @@ function previewNoindexPlugin(): Plugin {
       }
 
       console.info(
-        \`[preview-noindex] Applied noindex, nofollow to \${updatedHtmlFiles} HTML files for branch "\${pagesBranch}".\`,
+        '[preview-noindex] Applied noindex, nofollow to ' + updatedHtmlFiles +
+        ' HTML files for branch "' + pagesBranch + '".',
       );
     },
   };
