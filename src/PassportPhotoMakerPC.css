@@ -1445,3 +1445,61 @@
   opacity:1 !important;color:#f4f8fb !important;background:#2a3c49 !important;
  }
 }
+
+
+/* Final explicit controls for the compact PC Live Instant Preview heading only. */
+@media (min-width: 901px) {
+  .ipm-pc-edition .ipm-preview-heading-actions {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    flex-wrap:nowrap !important;
+    gap:4px !important;
+    flex:0 0 auto !important;
+    min-width:max-content !important;
+    visibility:visible !important;
+    opacity:1 !important;
+  }
+  .ipm-pc-edition .ipm-preview-heading-actions > button.ipm-zoom-out,
+  .ipm-pc-edition .ipm-preview-heading-actions > button.ipm-zoom-in,
+  .ipm-pc-edition .ipm-preview-heading-actions > button.ipm-zoom-fit {
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    align-items:center !important;
+    justify-content:center !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    height:23px !important;
+    min-height:23px !important;
+    margin:0 !important;
+    padding:1px 7px !important;
+    color:#f4f8fb !important;
+    background:#2a3c49 !important;
+    border:1px solid #4b606f !important;
+    border-radius:4px !important;
+    line-height:1 !important;
+  }
+  .ipm-pc-edition .ipm-preview-heading-actions > button.ipm-zoom-out,
+  .ipm-pc-edition .ipm-preview-heading-actions > button.ipm-zoom-in {
+    width:25px !important;
+    min-width:25px !important;
+  }
+  .ipm-pc-edition .ipm-preview-heading-actions > button.ipm-zoom-fit {
+    width:auto !important;
+    min-width:36px !important;
+    font-size:11px !important;
+  }
+  .ipm-pc-edition .ipm-preview-heading-actions > .ipm-preview-zoom-value {
+    display:inline-block !important;
+    flex:0 0 31px !important;
+    width:31px !important;
+    min-width:31px !important;
+    color:#bdcbd5 !important;
+    text-align:center !important;
+    font-size:9px !important;
+    line-height:1 !important;
+    visibility:visible !important;
+    opacity:1 !important;
+  }
+}
