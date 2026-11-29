@@ -1626,3 +1626,10 @@
  .ipm-pc-edition .ipm-crop-image-wrap {overflow:visible!important}
  .ipm-pc-edition .ipm-crop-selection {overflow:visible}
 }
+
+@media (min-width:901px) {
+ .ipm-pc-edition .ipm-crop-stage-new {overflow:auto!important}
+ .ipm-pc-edition .ipm-crop-image-wrap {
+   transform:scale(var(--ipm-preview-zoom,1));transform-origin:center;transition:transform .12s ease;
+ }
+}
