@@ -863,3 +863,93 @@
  .ipm-pc-edition>*{visibility:hidden!important}
 }
 @media(min-width:901px){.ipm-pc-edition .ipm-intro h1{max-width:900px}.ipm-pc-edition .ipm-grid{grid-template-columns:minmax(390px,.82fr) minmax(500px,1.18fr)}}
+
+
+/* Dedicated desktop workspace shell: toolbar, left workflow rail, controls and live canvas. */
+.ipm-pc-edition{
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;
+  min-height:720px!important;max-height:100dvh!important;overflow:hidden!important;
+  background:#f4f7f6!important;
+}
+.ipm-pc-edition .ipm-head{flex:0 0 auto!important;z-index:30}
+.ipm-pc-toolbar{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  min-height:58px;padding:9px clamp(18px,2.4vw,36px);
+  background:#fff;border-bottom:1px solid #dce5e0;box-shadow:0 3px 12px #102a1a0a;
+}
+.ipm-pc-toolbar-brand{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.ipm-pc-toolbar-brand b{font-size:11px;letter-spacing:.12em;color:#244b37}
+.ipm-pc-toolbar-brand span{font-size:9px;font-weight:800;letter-spacing:.1em;color:#74877c;background:#eef5f0;padding:6px 9px;border-radius:99px}
+.ipm-pc-toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.ipm-pc-toolbar-actions button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;
+  padding:7px 10px;border:1px solid #dce6e0;border-radius:9px;background:#fff;
+  color:#294b38;font-size:11px;font-weight:700;cursor:pointer;transition:.18s ease;
+}
+.ipm-pc-toolbar-actions button:hover:not(:disabled){background:#eff7f1;border-color:#9ab7a4;transform:translateY(-1px)}
+.ipm-pc-toolbar-actions button:disabled{opacity:.38;cursor:not-allowed}
+.ipm-pc-toolbar-actions button:nth-of-type(2),
+.ipm-pc-toolbar-actions button:nth-of-type(3){min-width:32px;padding:6px}
+.ipm-pc-toolbar-actions b{min-width:42px;text-align:center;font-size:11px;color:#425b4c}
+.ipm-pc-toolbar-actions i{height:24px;width:1px;background:#e2e9e4;margin:0 4px}
+.ipm-pc-edition .ipm-wrap{
+  flex:1 1 auto!important;min-height:0!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:22px clamp(18px,2.4vw,36px) 20px!important;
+  display:grid!important;grid-template-columns:205px minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto;column-gap:22px;row-gap:15px;
+  overflow:auto!important;overscroll-behavior:contain;
+}
+.ipm-pc-edition .ipm-intro{grid-column:1/-1;grid-row:1;margin:0!important;padding:0 0 3px!important;align-items:center}
+.ipm-pc-edition .ipm-intro h1{font-size:clamp(21px,2vw,29px)!important;line-height:1.2!important;color:#1c3b2b!important}
+.ipm-pc-edition .ipm-intro p{font-size:12px!important;color:#6b7b72!important}
+.ipm-pc-edition .ipm-steps{
+  grid-column:1;grid-row:2;align-self:start;display:flex!important;flex-direction:column!important;
+  gap:8px!important;position:sticky!important;top:0!important;padding:12px!important;
+  background:#fff;border:1px solid #e0e9e3;border-radius:15px;box-shadow:0 8px 24px #183b2608;
+}
+.ipm-pc-edition .ipm-steps button{
+  width:100%!important;min-height:52px!important;display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;gap:10px!important;padding:9px 10px!important;
+  border:1px solid transparent!important;border-radius:10px!important;background:#f7f9f7!important;
+  color:#52645a!important;text-align:left!important;font-size:11px!important;font-weight:700!important;
+}
+.ipm-pc-edition .ipm-steps button span{
+  flex:0 0 27px;width:27px!important;height:27px!important;display:grid!important;place-items:center;
+  border-radius:8px!important;background:#e8eee9!important;color:#4e6757!important;font-size:11px!important;
+}
+.ipm-pc-edition .ipm-steps button.active{background:#eaf4ed!important;border-color:#a9cbb2!important;color:#1e5634!important}
+.ipm-pc-edition .ipm-steps button.active span,.ipm-pc-edition .ipm-steps button.done span{background:#2f7047!important;color:#fff!important}
+.ipm-pc-edition .ipm-grid,.ipm-pc-edition .ipm-sheet-grid{
+  grid-column:2;grid-row:2;align-self:stretch;min-width:0;min-height:0;width:100%!important;
+  display:grid!important;grid-template-columns:minmax(310px,.86fr) minmax(0,1.14fr)!important;
+  gap:18px!important;align-items:stretch!important;
+}
+.ipm-pc-edition .ipm-sheet-grid{grid-template-columns:minmax(330px,.78fr) minmax(0,1.22fr)!important}
+.ipm-pc-edition .ipm-panel{
+  min-width:0!important;min-height:0!important;height:100%!important;
+  border:1px solid #e0e8e2!important;border-radius:16px!important;
+  box-shadow:0 8px 26px #173c2509!important;background:#fff!important;
+}
+.ipm-pc-edition .ipm-control-panel,.ipm-pc-edition .ipm-controls{
+  overflow:auto!important;overscroll-behavior:contain;padding:18px!important;
+}
+.ipm-pc-edition .ipm-preview-panel,.ipm-pc-edition .ipm-sheet-panel{
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;padding:17px!important;
+}
+.ipm-pc-edition .ipm-preview-panel>.ipm-preview-bg{
+  flex:1 1 auto!important;min-height:360px!important;height:auto!important;max-height:none!important;
+  margin:10px 0 0!important;border-radius:13px!important;
+}
+.ipm-pc-edition .ipm-preview-panel .ipm-photo{max-width:min(100%,440px)!important;max-height:68vh!important}
+.ipm-pc-edition .ipm-crop-stage{flex:1 1 auto;min-height:420px!important;max-height:none!important}
+.ipm-pc-edition .ipm-sheet-scroll{flex:1 1 auto;min-height:320px!important;max-height:none!important}
+.ipm-pc-edition .ipm-paper{max-width:none!important}
+.ipm-pc-edition .ipm-message{grid-column:2;grid-row:3;margin:0!important}
+.ipm-pc-edition .ipm-footer{grid-column:1/-1;grid-row:3;margin:0!important;padding-top:5px!important}
+@media(min-width:901px) and (max-width:1180px){
+ .ipm-pc-edition .ipm-wrap{grid-template-columns:178px minmax(0,1fr);column-gap:14px;padding:16px!important}
+ .ipm-pc-edition .ipm-grid,.ipm-pc-edition .ipm-sheet-grid{grid-template-columns:minmax(270px,.9fr) minmax(0,1.1fr)!important;gap:12px!important}
+ .ipm-pc-edition .ipm-steps{padding:8px!important}
+ .ipm-pc-edition .ipm-steps button{font-size:10px!important;padding:8px!important}
+}
