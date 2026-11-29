@@ -1425,3 +1425,23 @@
    max-width:min(100%,680px) !important;max-height:100% !important;
  }
 }
+
+
+/* Explicitly visible zoom-out glyph and fit control in the PC first-step preview header only. */
+@media (min-width: 901px) {
+ .ipm-pc-edition .ipm-preview-heading-actions button[aria-label="Zoom out"] {
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  min-width:25px !important;width:25px !important;height:23px !important;opacity:1 !important;
+  color:#f4f8fb !important;background:#2a3c49 !important;
+ }
+ .ipm-pc-edition .ipm-preview-heading-actions .ipm-zoom-minus-glyph {
+  display:inline-block !important;color:#ffffff !important;font-family:Arial,sans-serif !important;
+  font-size:19px !important;font-weight:700 !important;line-height:16px !important;
+ }
+ .ipm-pc-edition .ipm-preview-heading-actions button[aria-label="Zoom in"] { display:inline-flex !important; }
+ .ipm-pc-edition .ipm-preview-heading-actions button.ipm-zoom-fit {
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  min-width:36px !important;height:23px !important;padding:1px 8px !important;
+  opacity:1 !important;color:#f4f8fb !important;background:#2a3c49 !important;
+ }
+}
