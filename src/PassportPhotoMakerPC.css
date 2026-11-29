@@ -1819,3 +1819,190 @@
  .ipm-pc-edition .ipm-signature-photo .ipm-signature-base {position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
  .ipm-pc-edition .ipm-signature-photo .ipm-sign {z-index:2;pointer-events:auto;user-select:none}
 }
+
+
+/* Compact workflow panels and taller, roomier live workspaces. */
+@media (min-width:901px) {
+  .ipm-pc-edition .ipm-wrap {
+    scrollbar-width:none!important;
+    -ms-overflow-style:none!important;
+  }
+  .ipm-pc-edition .ipm-wrap::-webkit-scrollbar {display:none!important;width:0!important;height:0!important}
+  .ipm-pc-edition .ipm-grid.ipm-crop-workspace,
+  .ipm-pc-edition .ipm-grid.ipm-bg-workspace {
+    grid-template-columns:minmax(245px,255px) minmax(0,1fr)!important;
+    gap:14px!important;
+    align-items:stretch!important;
+  }
+  .ipm-pc-edition .ipm-sheet-grid {
+    grid-template-columns:minmax(255px,270px) minmax(0,1fr)!important;
+    gap:14px!important;
+    align-items:stretch!important;
+  }
+  .ipm-pc-edition .ipm-crop-settings,
+  .ipm-pc-edition .ipm-bg-settings {
+    padding:13px!important;
+    gap:9px!important;
+    min-width:0!important;
+  }
+  .ipm-pc-edition .ipm-crop-settings .ipm-title,
+  .ipm-pc-edition .ipm-bg-settings .ipm-title {
+    margin:2px 0 7px!important;
+  }
+  .ipm-pc-edition .ipm-crop-settings .ipm-step-actions {
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:7px!important;
+    margin-top:auto!important;
+  }
+  .ipm-pc-edition .ipm-crop-settings .ipm-step-actions button {
+    min-width:0!important;min-height:35px!important;padding:7px 8px!important;
+    justify-content:center!important;font-size:9px!important;white-space:nowrap!important;
+  }
+  .ipm-pc-edition .ipm-bg-upload-card {
+    display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+    gap:7px!important;padding:9px!important;margin:0!important;
+  }
+  .ipm-pc-edition .ipm-bg-upload-card>div {flex:1 1 100%!important;min-width:0!important}
+  .ipm-pc-edition .ipm-bg-upload-card button {
+    min-height:30px!important;padding:6px 10px!important;font-size:9px!important;
+  }
+  .ipm-pc-edition .ipm-bg-options {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;margin:6px 0 2px!important;
+  }
+  .ipm-pc-edition .ipm-bg-options button {
+    display:flex!important;flex-direction:row!important;justify-content:flex-start!important;
+    align-items:center!important;gap:8px!important;min-width:0!important;min-height:46px!important;
+    padding:7px 9px!important;border:1px solid #dbe5de!important;border-radius:9px!important;
+    background:#f7faf8!important;color:#4c6254!important;font-size:9px!important;
+    text-align:left!important;
+  }
+  .ipm-pc-edition .ipm-bg-options button.active {
+    border-color:#6caa7d!important;background:#eaf5ed!important;color:#24583a!important;
+    box-shadow:0 0 0 1px #a8d2b2 inset!important;
+  }
+  .ipm-pc-edition .ipm-bg-options .ipm-bg-swatch {
+    position:relative!important;display:grid!important;place-items:center!important;
+    flex:0 0 27px!important;width:27px!important;height:27px!important;
+    min-width:27px!important;border:1px solid #cbd8cf!important;border-radius:7px!important;
+    outline:none!important;outline-offset:0!important;box-shadow:0 1px 3px #14271a16!important;
+    overflow:hidden!important;
+  }
+  .ipm-pc-edition .ipm-bg-options button.active .ipm-bg-swatch {
+    outline:2px solid #4e9563!important;outline-offset:2px!important;
+  }
+  .ipm-pc-edition .ipm-bg-options .ipm-bg-swatch.checker {
+    background:repeating-conic-gradient(#dce2df 0% 25%,#fff 0% 50%) 50%/9px 9px!important;
+  }
+  .ipm-pc-edition .ipm-bg-options .ipm-bg-swatch input[type=color] {
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    padding:0!important;border:0!important;opacity:0!important;cursor:pointer!important;
+  }
+  .ipm-pc-edition .ipm-bg-remove-action {
+    min-height:37px!important;margin:3px 0 4px!important;padding:8px 9px!important;
+    font-size:9px!important;line-height:1.3!important;
+  }
+  .ipm-pc-edition .ipm-bg-step-actions {
+    display:grid!important;grid-template-columns:1fr 1fr!important;
+    gap:6px!important;margin:9px 0 0!important;padding-top:9px!important;
+    border-top:1px solid #344653!important;
+  }
+  .ipm-pc-edition .ipm-bg-step-actions button {
+    min-width:0!important;min-height:34px!important;padding:6px 7px!important;
+    justify-content:center!important;font-size:8px!important;white-space:nowrap!important;
+  }
+  .ipm-pc-edition .ipm-bg-step-actions button:first-child {grid-column:1/-1}
+  .ipm-pc-edition .ipm-bg-preview-panel {
+    display:flex!important;flex-direction:column!important;min-width:0!important;
+    min-height:0!important;padding:13px!important;gap:10px!important;
+  }
+  .ipm-pc-edition .ipm-bg-stage {
+    flex:1 1 auto!important;min-height:clamp(500px,68vh,820px)!important;
+    height:auto!important;max-height:none!important;padding:24px!important;
+  }
+  .ipm-pc-edition .ipm-crop-preview-panel {
+    display:flex!important;flex-direction:column!important;min-width:0!important;
+    min-height:0!important;padding:13px!important;
+  }
+  .ipm-pc-edition .ipm-crop-stage-new {
+    flex:1 1 auto!important;min-height:clamp(500px,68vh,820px)!important;
+    height:auto!important;max-height:none!important;margin:12px!important;
+  }
+  .ipm-pc-edition .ipm-crop-image-wrap {
+    max-height:none!important;
+  }
+  .ipm-pc-edition .ipm-controls {
+    padding:13px!important;
+  }
+  .ipm-pc-edition .ipm-controls .ipm-title {
+    margin:2px 0 10px!important;padding-bottom:8px!important;
+    border-bottom:1px solid #344653!important;
+  }
+  .ipm-pc-edition .ipm-controls .ipm-print-size-row,
+  .ipm-pc-edition .ipm-controls .ipm-fields {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;margin:9px 0!important;
+  }
+  .ipm-pc-edition .ipm-controls .ipm-field,
+  .ipm-pc-edition .ipm-controls .ipm-photo-size-inline,
+  .ipm-pc-edition .ipm-controls .ipm-fields label {
+    min-width:0!important;margin:0!important;padding:8px!important;
+    border:1px solid #344653!important;border-radius:7px!important;
+    background:#202d38!important;font-size:9px!important;
+  }
+  .ipm-pc-edition .ipm-controls .ipm-fields input,
+  .ipm-pc-edition .ipm-controls .ipm-fields select,
+  .ipm-pc-edition .ipm-controls .ipm-field select {
+    width:100%!important;min-width:0!important;margin-top:5px!important;
+    min-height:31px!important;padding:5px 7px!important;font-size:10px!important;
+  }
+  .ipm-pc-edition .ipm-controls .ipm-print-actions {
+    display:grid!important;grid-template-columns:1fr 1fr!important;
+    gap:7px!important;margin:10px 0!important;
+  }
+  .ipm-pc-edition .ipm-controls .ipm-print-actions button {
+    min-width:0!important;min-height:36px!important;padding:7px 6px!important;
+    font-size:9px!important;line-height:1.25!important;
+  }
+  .ipm-pc-edition .ipm-controls .ipm-toolbar {
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important;margin:10px 0!important;padding:10px 0!important;
+  }
+  .ipm-pc-edition .ipm-controls .ipm-toolbar button {
+    min-width:0!important;min-height:34px!important;justify-content:center!important;
+    padding:6px 4px!important;border-radius:7px!important;font-size:8px!important;
+    white-space:nowrap!important;
+  }
+  .ipm-pc-edition .ipm-controls .ipm-toolbar button svg {flex:0 0 auto!important}
+  .ipm-pc-edition .ipm-sheet-scroll {
+    min-height:clamp(500px,68vh,820px)!important;
+    max-height:none!important;overflow:auto!important;
+  }
+  .ipm-pc-edition .ipm-paper {
+    width:min(100%,680px)!important;max-width:680px!important;
+  }
+  .ipm-pc-edition .ipm-sheet-photo {
+    cursor:grab!important;touch-action:none!important;user-select:none!important;
+  }
+  .ipm-pc-edition .ipm-sheet-photo:active {cursor:grabbing!important}
+  .ipm-pc-edition .ipm-sheet-photo img {pointer-events:none!important}
+  .ipm-pc-edition .ipm-sheet-photo.selected .ipm-copy,
+  .ipm-pc-edition .ipm-sheet-photo:hover .ipm-copy,
+  .ipm-pc-edition .ipm-sheet-photo.delete-mode .ipm-delete {
+    opacity:1!important;pointer-events:auto!important;
+  }
+  .ipm-pc-edition .ipm-sheet-photo .ipm-copy,
+  .ipm-pc-edition .ipm-sheet-photo .ipm-delete {
+    z-index:5!important;width:23px!important;height:23px!important;
+    border:1px solid #d7e2da!important;border-radius:6px!important;
+    box-shadow:0 2px 7px #10201622!important;
+  }
+  .ipm-pc-edition .ipm-sheet-photo .ipm-copy {right:3px!important;top:3px!important}
+  .ipm-pc-edition .ipm-sheet-photo .ipm-delete {right:3px!important;top:30px!important}
+}
+@media (min-width:901px) and (max-height:850px) {
+  .ipm-pc-edition .ipm-bg-stage,
+  .ipm-pc-edition .ipm-crop-stage-new,
+  .ipm-pc-edition .ipm-sheet-scroll {min-height:500px!important}
+}
