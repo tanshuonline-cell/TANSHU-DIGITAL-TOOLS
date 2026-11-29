@@ -1351,7 +1351,6 @@
 
 /* Keep one preview title and one inline zoom control group; remove the extra zoom strip. */
 @media (min-width: 901px) {
-  .ipm-pc-edition .ipm-preview-zoom { display:none !important; }
   .ipm-pc-edition .ipm-preview-heading {
     display:flex !important;align-items:center !important;justify-content:space-between !important;
     gap:12px !important;min-height:38px !important;padding:5px 9px !important;
