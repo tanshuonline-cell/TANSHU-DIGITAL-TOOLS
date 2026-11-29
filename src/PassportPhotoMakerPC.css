@@ -1315,3 +1315,35 @@
   }
   .ipm-pc-edition .ipm-pc-toolbar-actions button { white-space: nowrap !important; }
 }
+
+
+/* Searchable country/document photo-size picker (PC edition only). */
+.ipm-pc-edition .ipm-country-size {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;
+  margin:10px 0 12px;padding:11px;border:1px solid #344653;border-radius:9px;
+  background:#17232d;
+}
+.ipm-pc-edition .ipm-country-size label {display:flex;min-width:0;flex-direction:column;gap:5px}
+.ipm-pc-edition .ipm-country-size label>span {
+  color:#aebfca;font-size:10px;font-weight:700;letter-spacing:.02em;
+}
+.ipm-pc-edition .ipm-country-size input,
+.ipm-pc-edition .ipm-country-size select {
+  width:100%;min-width:0;min-height:36px;padding:7px 9px;
+  border:1px solid #405564;border-radius:6px;background:#101a22;color:#e7f1f7;
+  font:inherit;font-size:11px;outline:none;
+}
+.ipm-pc-edition .ipm-country-size input:focus,
+.ipm-pc-edition .ipm-country-size select:focus {
+  border-color:#55bce6;box-shadow:0 0 0 2px #49b9e833;
+}
+.ipm-pc-edition .ipm-country-select,
+.ipm-pc-edition .ipm-country-preset,
+.ipm-pc-edition .ipm-country-note {grid-column:1/-1}
+.ipm-pc-edition .ipm-country-note {
+  display:block;margin:0;color:#91a8b8;font-size:9px;line-height:1.45;
+}
+@media(max-width:900px){
+ .ipm-pc-edition .ipm-country-size{padding:9px;gap:7px}
+ .ipm-pc-edition .ipm-country-size input,.ipm-pc-edition .ipm-country-size select{min-height:39px;font-size:12px}
+}
