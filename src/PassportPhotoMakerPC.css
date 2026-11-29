@@ -897,7 +897,7 @@
   flex:1 1 auto!important;min-height:0!important;width:100%!important;max-width:none!important;
   margin:0!important;padding:22px clamp(18px,2.4vw,36px) 20px!important;
   display:grid!important;grid-template-columns:205px minmax(0,1fr);
-  grid-template-rows:auto minmax(0,1fr) auto;column-gap:22px;row-gap:15px;
+  grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:22px;row-gap:15px;
   overflow:auto!important;overscroll-behavior:contain;
 }
 .ipm-pc-edition .ipm-intro{grid-column:1/-1;grid-row:1;margin:0!important;padding:0 0 3px!important;align-items:center}
@@ -946,7 +946,7 @@
 .ipm-pc-edition .ipm-sheet-scroll{flex:1 1 auto;min-height:320px!important;max-height:none!important}
 .ipm-pc-edition .ipm-paper{max-width:none!important}
 .ipm-pc-edition .ipm-message{grid-column:2;grid-row:3;margin:0!important}
-.ipm-pc-edition .ipm-footer{grid-column:1/-1;grid-row:3;margin:0!important;padding-top:5px!important}
+.ipm-pc-edition .ipm-footer{grid-column:1/-1;grid-row:4;margin:0!important;padding-top:5px!important}
 @media(min-width:901px) and (max-width:1180px){
  .ipm-pc-edition .ipm-wrap{grid-template-columns:178px minmax(0,1fr);column-gap:14px;padding:16px!important}
  .ipm-pc-edition .ipm-grid,.ipm-pc-edition .ipm-sheet-grid{grid-template-columns:minmax(270px,.9fr) minmax(0,1.1fr)!important;gap:12px!important}
