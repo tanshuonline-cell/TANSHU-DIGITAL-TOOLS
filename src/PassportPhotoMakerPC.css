@@ -2322,3 +2322,83 @@ body:has(.ipm-pc-edition)::-webkit-scrollbar {
 .ipm-pc-edition .ipm-progress i {background:var(--pc-red)!important}
 .ipm-pc-edition .ipm-footer svg,
 .ipm-pc-edition .ipm-title svg {color:var(--pc-red)!important}
+
+/* Print-sheet controls and precise dotted guillotine guides — PC edition only. */
+.ipm-pc-edition .ipm-sheet-border-settings{margin:8px 0;padding:10px 12px;background:#fff;border:1px solid #dedede;border-left:3px solid var(--pc-red);border-radius:10px;color:#171717}
+.ipm-pc-edition .ipm-sheet-border-toggle{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:750}
+.ipm-pc-edition .ipm-sheet-border-toggle input,.ipm-pc-edition .ipm-guillotine-option input{accent-color:var(--pc-red)}
+.ipm-pc-edition .ipm-sheet-border-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.ipm-pc-edition .ipm-sheet-border-fields label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:11px;color:#555}
+.ipm-pc-edition .ipm-sheet-border-fields input{width:100%;min-width:0;min-height:32px;border:1px solid #d8d8d8;border-radius:6px;background:#fff;color:#222;padding:5px}
+.ipm-pc-edition .ipm-sheet-border-fields input[type=color]{padding:3px}
+.ipm-pc-edition .ipm-guillotine-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ipm-pc-edition .ipm-guillotine-overlay rect,.ipm-pc-edition .ipm-guillotine-overlay line{fill:none;stroke:#333;stroke-width:.12;stroke-dasharray:.25 .65;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.ipm-pc-edition .ipm-toolbar .ipm-center-vertically{min-width:0;white-space:normal;display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.ipm-pc-edition .ipm-toolbar .ipm-center-vertically span{min-width:0;white-space:normal}
+@media(max-width:520px){.ipm-pc-edition .ipm-toolbar .ipm-center-vertically{font-size:9px;padding:7px 4px}}
+/* Richer sample-matched red / white / black hierarchy. */
+.ipm-pc-edition .ipm-pc-toolbar,.ipm-pc-edition .ipm-head{background:linear-gradient(110deg,#101010 0%,#242424 72%,#7d1717 100%)!important;border-bottom:3px solid var(--pc-red)!important}
+.ipm-pc-edition .ipm-panel,.ipm-pc-edition .ipm-sheet-panel{border-radius:14px!important;box-shadow:0 10px 28px #00000012!important}
+.ipm-pc-edition .ipm-title,.ipm-pc-edition .ipm-sheet-head{border-bottom:2px solid #c62828!important}
+.ipm-pc-edition .ipm-primary{background:linear-gradient(135deg,#d32f2f,#a71919)!important;color:#fff!important;border:1px solid #9d1717!important;box-shadow:0 4px 12px #b71c1c30!important}
+.ipm-pc-edition .ipm-secondary{border-color:#c9c9c9!important;color:#222!important;background:#fff!important}
+.ipm-pc-edition .ipm-secondary:hover{border-color:#c62828!important;background:#fff3f3!important;color:#a71919!important}
+.ipm-pc-edition .ipm-toolbar button{min-width:0;white-space:normal;line-height:1.2}
+
+/* Print-sheet-only controls: compact layout and sheet zoom */
+.ipm-pc-edition .ipm-sheet-head{flex-wrap:wrap}
+.ipm-pc-edition .ipm-sheet-head>span{margin-left:auto}
+.ipm-pc-edition .ipm-sheet-zoom{display:flex;align-items:center;gap:6px;margin:0 0 10px;padding:0 2px;color:#333}
+.ipm-pc-edition .ipm-sheet-zoom button{min-width:30px;height:29px;padding:0 8px;border:1px solid #d5d5d5;border-radius:7px;background:#fff;color:#333;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer}
+.ipm-pc-edition .ipm-sheet-zoom button:hover{border-color:#c62828;color:#b71c1c}
+.ipm-pc-edition .ipm-sheet-zoom b{min-width:42px;text-align:center;font-size:10px;color:#333}
+.ipm-pc-edition .ipm-print-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.ipm-pc-edition .ipm-photo-border-inline{min-width:0;min-height:42px;padding:6px 8px;border:1px solid #d5d5d5;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;color:#333;font-size:10px}
+.ipm-pc-edition .ipm-photo-border-inline>label{display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.ipm-pc-edition .ipm-photo-border-inline input[type=checkbox],.ipm-pc-edition .ipm-inline-check input{accent-color:#c62828}
+.ipm-pc-edition .ipm-photo-border-inline input[type=color]{width:25px;height:23px;padding:2px;border:1px solid #d5d5d5;border-radius:5px;background:#fff}
+.ipm-pc-edition .ipm-photo-border-inline input[type=number]{width:48px;min-width:0;height:24px;padding:2px 4px;border:1px solid #d5d5d5;border-radius:5px;background:#fff;color:#222;font-size:10px}
+.ipm-pc-edition .ipm-photo-border-inline small{font-size:9px;color:#666}
+.ipm-pc-edition .ipm-print-options-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1.2fr);align-items:center;gap:8px;margin:8px 0 12px}
+.ipm-pc-edition .ipm-print-options-row .ipm-print-quality{width:auto!important;margin:0!important;padding:5px 7px!important;display:flex!important;align-items:center;gap:6px;min-height:38px}
+.ipm-pc-edition .ipm-print-options-row .ipm-print-quality span{font-size:9px;line-height:1.2;white-space:nowrap}
+.ipm-pc-edition .ipm-print-options-row .ipm-print-quality select{width:auto;min-width:0;max-width:100%;height:27px;padding:3px 5px;font-size:9px}
+.ipm-pc-edition .ipm-inline-check{min-width:0;min-height:38px;display:flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid #dedede;border-radius:8px;background:#fff;font-size:9px;line-height:1.2;color:#333;cursor:pointer}
+.ipm-pc-edition .ipm-inline-check input{flex:none}
+.ipm-pc-edition .ipm-inline-check b{font-size:9px;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .ipm-pc-edition .ipm-print-options-row{grid-template-columns:1fr 1fr}
+ .ipm-pc-edition .ipm-print-options-row .ipm-print-quality{grid-column:1/-1}
+ .ipm-pc-edition .ipm-sheet-head>span{margin-left:0}
+ .ipm-pc-edition .ipm-sheet-zoom{margin-left:auto}
+}
+
+
+/* Correct PC print-sheet zoom sizing and make guillotine guides visible in preview/print. */
+.ipm-pc-edition .ipm-sheet-scroll{
+  justify-content:flex-start!important;
+  overflow-x:auto!important;
+  overflow-y:auto!important;
+}
+.ipm-pc-edition .ipm-sheet-scroll>.ipm-paper{
+  flex:0 0 auto!important;
+  margin-inline:auto!important;
+}
+.ipm-pc-edition .ipm-guillotine-overlay rect,
+.ipm-pc-edition .ipm-guillotine-overlay line{
+  stroke:#111!important;
+  stroke-width:.18!important;
+  stroke-dasharray:.55 .55!important;
+  stroke-linecap:round!important;
+  vector-effect:none!important;
+}
+@media(max-width:900px){
+  .ipm-pc-edition .ipm-sheet-scroll{
+    justify-content:flex-start!important;
+    overflow-x:auto!important;
+    overflow-y:auto!important;
+  }
+  .ipm-pc-edition .ipm-sheet-scroll>.ipm-paper{
+    margin-inline:0!important;
+  }
+}
