@@ -5,9 +5,9 @@ import { join, resolve } from 'node:path';
 
 function previewNoindexPlugin(): Plugin {
   // Cloudflare Pages sets CF_PAGES_BRANCH for each deployment.
-  // The production branch is main; every other Cloudflare branch is a preview.
+  // The production branch is design/premium-final-v3; every other Cloudflare branch is a preview.
   const pagesBranch = process.env.CF_PAGES_BRANCH;
-  const isCloudflarePreview = Boolean(pagesBranch && pagesBranch !== 'main');
+  const isCloudflarePreview = Boolean(pagesBranch && pagesBranch !== 'design/premium-final-v3');
 
   let outputDirectory = '';
 
@@ -18,7 +18,7 @@ function previewNoindexPlugin(): Plugin {
       outputDirectory = resolve(config.root, config.build.outDir);
     },
     async closeBundle() {
-      // Local builds and the main production build keep their authored SEO metadata.
+      // Local builds and the configured production branch keep their authored SEO metadata.
       if (!isCloudflarePreview) return;
 
       let updatedHtmlFiles = 0;
