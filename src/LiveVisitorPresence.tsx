@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createClient, type RealtimeChannel, type Session } from '@supabase/supabase-js';
 import { Radio, UserRound, Users } from 'lucide-react';
 import './LiveVisitorPresence.css';
@@ -63,6 +63,7 @@ function readVisitors(channel: RealtimeChannel): Visitor[] {
 export default function LiveVisitorPresence() {
   const visitorId = useMemo(getVisitorId, []);
   const [identity, setIdentity] = useState<VisitorIdentity>({ visitorId, displayName: 'Guest', avatarUrl: null, signedIn: false });
+  const channelRef = useRef<RealtimeChannel | null>(null);
   const [visitors, setVisitors] = useState<Visitor[]>([]);
   const [connected, setConnected] = useState(false);
   const [autoExpanded, setAutoExpanded] = useState(false);
@@ -80,6 +81,7 @@ export default function LiveVisitorPresence() {
       window.setTimeout(() => { void applySession(session); }, 0);
     });
     const channel = supabase.channel('site-presence:home', { config: { presence: { key: visitorId } } });
+    channelRef.current = channel;
     channel
       .on('presence', { event: 'sync' }, () => { if (alive) setVisitors(readVisitors(channel)); })
       .on('presence', { event: 'join' }, () => { if (alive) setVisitors(readVisitors(channel)); })
@@ -100,14 +102,15 @@ export default function LiveVisitorPresence() {
       });
     return () => {
       alive = false;
+      channelRef.current = null;
       authListener.subscription.unsubscribe();
       void supabase.removeChannel(channel);
     };
   }, [visitorId]);
 
   useEffect(() => {
-    if (!supabase || !connected) return;
-    const channel = supabase.getChannels().find((item) => item.topic === 'site-presence:home');
+    if (!connected) return;
+    const channel = channelRef.current;
     if (channel) void channel.track(identity);
   }, [identity, connected]);
 
