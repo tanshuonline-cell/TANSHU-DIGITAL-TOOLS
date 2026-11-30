@@ -1,6 +1,6 @@
 .live-presence-anchor{position:relative;z-index:119}
 .live-presence-card{
-  position:fixed;right:14px;bottom:16px;z-index:119;display:flex;align-items:center;gap:8px;
+  position:fixed;left:14px;right:auto;bottom:16px;z-index:119;display:flex;align-items:center;gap:8px;
   width:194px;height:54px;min-height:54px;padding:6px 9px;overflow:hidden;
   border:1px solid color-mix(in srgb,var(--border,#d8dee8) 78%,transparent);border-radius:3px;
   background:color-mix(in srgb,var(--panel,#fff) 64%,transparent);color:var(--text,#18243a);
