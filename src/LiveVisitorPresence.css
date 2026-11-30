@@ -27,3 +27,8 @@
 .live-presence-more,.live-presence-connecting{font-size:9px;color:var(--muted,#718096);white-space:nowrap}
 @media(max-width:640px){.live-presence-card{right:9px;left:auto;top:auto;bottom:calc(78px + 56px + env(safe-area-inset-bottom));width:184px;height:50px;min-height:50px}.live-presence-card.is-collapsed{width:36px;height:36px;min-height:36px}.live-presence-card.is-collapsed .live-presence-orb{flex-basis:36px;width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.live-presence-card,.live-presence-details{transition:none!important}}
+
+.live-presence-active-avatar{display:block;flex:0 0 16px;width:16px;height:16px;border-radius:50%;object-fit:cover;background:color-mix(in srgb,var(--text,#18243a) 8%,transparent)}
+.live-presence-activity{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:650;line-height:1.25;color:var(--text,#18243a)}
+.live-presence-activity i{display:inline-block;width:1px;height:9px;margin-left:1px;vertical-align:-1px;background:currentColor;animation:live-presence-caret .8s steps(2,end) infinite}
+@keyframes live-presence-caret{50%{opacity:0}}
