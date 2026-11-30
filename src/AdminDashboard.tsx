@@ -45,7 +45,7 @@ export default function AdminDashboard() {
     const options:ToolOption[] = [
       ...imageSlots,
       ...tools.map(t => ({label:String(t[1]),key:toolSlug(String(t[1])),category:String(t[0]),description:String(t[3]||''),source:'directory' as const,ready:false})),
-      ...makers.map(m => ({label:m.en,key:toolSlug(m.en),category:categoryForMaker(m.en),description:String(m.sub||''),source:'maker' as const,ready:!!m.ready}))
+      ...makers.map(m => ({label:m.en,key:String((m as any).thumbnailKey||toolSlug(m.en)),category:categoryForMaker(m.en),description:String(m.sub||''),source:'maker' as const,ready:!!m.ready}))
     ];
     const unique = new Map<string,ToolOption>();
     options.forEach(option => { if(option.key && !unique.has(option.key)) unique.set(option.key,option); });
