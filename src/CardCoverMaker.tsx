@@ -113,7 +113,48 @@ export default function CardCoverMaker({hi,onBack}:{hi:boolean;onBack:()=>void})
    .cc-artboard{flex:none!important;transform-origin:top left!important}
    .cc-section{padding-bottom:13px!important;margin-bottom:13px!important}
   }
-`}</style>
+  /* Premium workspace pass — visual-only; preserves all existing tool controls and behavior */
+  .card-cover-studio{width:100%;left:auto;min-height:100vh;padding:clamp(16px,2vw,30px);gap:18px;color:#edf5ff;background:radial-gradient(ellipse at 12% 0%,#174c78 0%,transparent 38%),radial-gradient(ellipse at 95% 12%,#42266f 0%,transparent 32%),linear-gradient(145deg,#071426 0%,#0b1930 48%,#11152c 100%)}
+  .card-cover-studio .cc-head{position:relative;overflow:hidden;padding:20px 22px;border:1px solid #ffffff24;border-radius:22px;background:linear-gradient(115deg,#142e50ed,#182344e8 58%,#32245bea);box-shadow:0 18px 50px #0005}
+  .card-cover-studio .cc-head:after{content:"";position:absolute;width:230px;height:230px;right:-70px;top:-145px;border:1px solid #77c8ff55;border-radius:50%;box-shadow:0 0 0 24px #77c8ff0c,0 0 0 50px #77c8ff08;pointer-events:none}
+  .card-cover-studio .cc-head-copy h1{color:#fff;font-size:clamp(23px,2.4vw,34px);letter-spacing:-.045em;text-shadow:0 3px 22px #62b7ff35}
+  .card-cover-studio .cc-head-copy p{color:#b8cce5;font-size:13px}
+  .card-cover-studio .cc-back-btn,.card-cover-studio .cc-action{border:1px solid #ffffff25;background:#ffffff10;color:#f2f7ff;backdrop-filter:blur(12px);transition:transform .18s,border-color .18s,background .18s}
+  .card-cover-studio .cc-back-btn:hover,.card-cover-studio .cc-action:hover{transform:translateY(-2px);border-color:#78c8ff99;background:#ffffff19}
+  .card-cover-studio .cc-action.primary{border-color:#5b9fff;background:linear-gradient(110deg,#2479e8,#6b55d9);box-shadow:0 8px 24px #286fe955;color:#fff}
+  .card-cover-studio .cc-workspace{grid-template-columns:minmax(330px,38%) minmax(0,1fr);gap:18px}
+  .card-cover-studio .cc-controls,.card-cover-studio .cc-preview{border:1px solid #ffffff1c;border-radius:20px;background:linear-gradient(155deg,#12243bea,#101b31f5);box-shadow:0 20px 55px #0004;color:#eaf2ff}
+  .card-cover-studio .cc-controls{padding:20px;scrollbar-color:#45668d transparent}
+  .card-cover-studio .cc-preview-head{border-color:#ffffff1c;background:linear-gradient(90deg,#172e4d,#1b2342);color:#fff}
+  .card-cover-studio .cc-preview-head small{color:#a9c0dc}
+  .card-cover-studio .cc-canvas-wrap{background-color:#0b172a;background-image:radial-gradient(#91b9e52b 1px,transparent 1px);background-size:18px 18px}
+  .card-cover-studio .cc-section{border-color:#ffffff19}
+  .card-cover-studio .cc-section-title{color:#f4f8ff;font-size:14px}
+  .card-cover-studio .cc-section-title span{background:linear-gradient(135deg,#244f80,#513b83);color:#bfe4ff}
+  .card-cover-studio .cc-field label,.card-cover-studio .cc-check{color:#b5c9e1}
+  .card-cover-studio .cc-field input,.card-cover-studio .cc-field textarea,.card-cover-studio .cc-field select{border:1px solid #ffffff25;background:#0b1930;color:#f3f7ff;border-radius:11px;padding:10px 11px}
+  .card-cover-studio .cc-field input:focus,.card-cover-studio .cc-field textarea:focus,.card-cover-studio .cc-field select:focus{border-color:#68baff;box-shadow:0 0 0 3px #4aa8ff24}
+  .card-cover-studio .cc-card-design,.card-cover-studio .cc-template{border-color:#ffffff25;background:#142640;color:#edf5ff}
+  .card-cover-studio .cc-card-design.selected,.card-cover-studio .cc-template.selected{border-color:#69baff;box-shadow:0 0 0 3px #4aa8ff24,0 8px 24px #0003}
+  .card-cover-studio .cc-card-design>small,.card-cover-studio .cc-template small{color:#a9bfd9}
+  .card-cover-studio .cc-upload{border-color:#6c91bb;background:linear-gradient(135deg,#17375b,#252b52);color:#e9f5ff;border-radius:12px}
+  .card-cover-studio .cc-upload:hover{border-color:#7bd0ff;background:linear-gradient(135deg,#1b4a76,#34336a)}
+  .card-cover-studio .cc-note{color:#a9c1dc;background:#ffffff0b;border:1px solid #ffffff14;border-radius:10px;padding:10px}
+  .card-cover-studio .cc-toggle{background:#0a1729}
+  .card-cover-studio .cc-toggle button{color:#b6c8df}
+  .card-cover-studio .cc-toggle button.active{background:linear-gradient(110deg,#287de8,#6955d9);color:#fff}
+  .card-cover-studio .cc-theme-swatch{border-color:#ffffff38}
+  .card-cover-studio .cc-zoom-tools button{border-color:#ffffff2a;background:#0c1b30;color:#eaf5ff}
+  .card-cover-studio .cc-zoom-tools button:hover{border-color:#6fc6ff;color:#fff}
+  .card-cover-studio .cc-zoom-value{color:#b6cbe3}
+  .card-cover-studio .cc-accordion-trigger{color:#f2f7ff}
+  .card-cover-studio .cc-accordion-trigger>span{background:linear-gradient(135deg,#244f80,#513b83);color:#c5e9ff}
+  .card-cover-studio .cc-clear-bg{color:#9dd9ff}
+  @media(max-width:1050px){.card-cover-studio .cc-workspace{grid-template-columns:minmax(290px,36%) minmax(0,1fr)}}
+  @media(max-width:820px){.card-cover-studio{padding:12px;min-height:100vh}.card-cover-studio .cc-head{padding:15px;gap:10px}.card-cover-studio .cc-workspace{grid-template-columns:minmax(0,1fr);gap:12px}.card-cover-studio .cc-controls,.card-cover-studio .cc-preview{height:auto;min-height:0}.card-cover-studio .cc-controls{max-height:none;overflow:visible}.card-cover-studio .cc-preview{min-height:460px}.card-cover-studio .cc-canvas-wrap{min-height:360px;padding:18px}.card-cover-studio .cc-head-actions{width:100%}.card-cover-studio .cc-head-actions .cc-action{flex:1;justify-content:center}}
+  @media print{.card-cover-studio{background:#fff!important;color:#172033!important;padding:0!important}.card-cover-studio .cc-head,.card-cover-studio .cc-controls,.card-cover-studio .cc-preview-head{display:none!important}.card-cover-studio .cc-preview{height:auto!important;min-height:0!important;border:0!important;box-shadow:none!important;background:#fff!important}.card-cover-studio .cc-canvas-wrap{padding:0!important;background:#fff!important}}
+`}
+  </style>
   <header className="cc-head"><button className="cc-back-btn" onClick={onBack}><ArrowLeft size={17}/>{hi?'वापस':'Back'}</button><div className="cc-head-copy"><h1>{hi?'प्रीमियम कार्ड कवर मेकर':'Premium Card Cover Maker'}</h1><p>{hi?'डिज़ाइन चुनें, अपनी जानकारी जोड़ें और कटिंग-फोल्ड गाइड के साथ प्रिंट करें':'Choose a design, personalize every detail and print with cut & fold guides'}</p></div><div className="cc-head-actions"><button className="cc-action" onClick={reset}><RotateCcw size={15}/>{hi?'रीसेट':'Reset'}</button><button className="cc-action primary" onClick={print}><Printer size={15}/>{hi?'प्रिंट / PDF':'Print / PDF'}</button></div></header>
   <div className="cc-workspace">
    <aside className="cc-controls">
