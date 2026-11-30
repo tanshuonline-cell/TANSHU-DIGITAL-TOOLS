@@ -2344,3 +2344,31 @@ body:has(.ipm-pc-edition)::-webkit-scrollbar {
 .ipm-pc-edition .ipm-secondary{border-color:#c9c9c9!important;color:#222!important;background:#fff!important}
 .ipm-pc-edition .ipm-secondary:hover{border-color:#c62828!important;background:#fff3f3!important;color:#a71919!important}
 .ipm-pc-edition .ipm-toolbar button{min-width:0;white-space:normal;line-height:1.2}
+
+/* Print-sheet-only controls: compact layout and sheet zoom */
+.ipm-pc-edition .ipm-sheet-head{flex-wrap:wrap}
+.ipm-pc-edition .ipm-sheet-head>span{margin-left:auto}
+.ipm-pc-edition .ipm-sheet-zoom{display:flex;align-items:center;gap:6px;margin:0 0 10px;padding:0 2px;color:#333}
+.ipm-pc-edition .ipm-sheet-zoom button{min-width:30px;height:29px;padding:0 8px;border:1px solid #d5d5d5;border-radius:7px;background:#fff;color:#333;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer}
+.ipm-pc-edition .ipm-sheet-zoom button:hover{border-color:#c62828;color:#b71c1c}
+.ipm-pc-edition .ipm-sheet-zoom b{min-width:42px;text-align:center;font-size:10px;color:#333}
+.ipm-pc-edition .ipm-print-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.ipm-pc-edition .ipm-photo-border-inline{min-width:0;min-height:42px;padding:6px 8px;border:1px solid #d5d5d5;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;color:#333;font-size:10px}
+.ipm-pc-edition .ipm-photo-border-inline>label{display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.ipm-pc-edition .ipm-photo-border-inline input[type=checkbox],.ipm-pc-edition .ipm-inline-check input{accent-color:#c62828}
+.ipm-pc-edition .ipm-photo-border-inline input[type=color]{width:25px;height:23px;padding:2px;border:1px solid #d5d5d5;border-radius:5px;background:#fff}
+.ipm-pc-edition .ipm-photo-border-inline input[type=number]{width:48px;min-width:0;height:24px;padding:2px 4px;border:1px solid #d5d5d5;border-radius:5px;background:#fff;color:#222;font-size:10px}
+.ipm-pc-edition .ipm-photo-border-inline small{font-size:9px;color:#666}
+.ipm-pc-edition .ipm-print-options-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1.2fr);align-items:center;gap:8px;margin:8px 0 12px}
+.ipm-pc-edition .ipm-print-options-row .ipm-print-quality{width:auto!important;margin:0!important;padding:5px 7px!important;display:flex!important;align-items:center;gap:6px;min-height:38px}
+.ipm-pc-edition .ipm-print-options-row .ipm-print-quality span{font-size:9px;line-height:1.2;white-space:nowrap}
+.ipm-pc-edition .ipm-print-options-row .ipm-print-quality select{width:auto;min-width:0;max-width:100%;height:27px;padding:3px 5px;font-size:9px}
+.ipm-pc-edition .ipm-inline-check{min-width:0;min-height:38px;display:flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid #dedede;border-radius:8px;background:#fff;font-size:9px;line-height:1.2;color:#333;cursor:pointer}
+.ipm-pc-edition .ipm-inline-check input{flex:none}
+.ipm-pc-edition .ipm-inline-check b{font-size:9px;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .ipm-pc-edition .ipm-print-options-row{grid-template-columns:1fr 1fr}
+ .ipm-pc-edition .ipm-print-options-row .ipm-print-quality{grid-column:1/-1}
+ .ipm-pc-edition .ipm-sheet-head>span{margin-left:0}
+ .ipm-pc-edition .ipm-sheet-zoom{margin-left:auto}
+}
