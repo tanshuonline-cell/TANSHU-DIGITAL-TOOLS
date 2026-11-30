@@ -3,7 +3,7 @@ import { createClient, type RealtimeChannel, type Session } from '@supabase/supa
 import { Radio, UserRound, Users } from 'lucide-react';
 import './LiveVisitorPresence.css';
 
-type VisitorIdentity = { visitorId: string; displayName: string; avatarUrl: string | null; signedIn: boolean };
+type VisitorIdentity = { visitorId: string; displayName: string; avatarUrl: string | null; signedIn: boolean; activity: string };
 type Visitor = VisitorIdentity & { presenceKey: string };
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
@@ -36,7 +36,7 @@ function safeAvatar(value: unknown): string | null {
   catch { return null; }
 }
 
-async function getIdentity(session: Session | null, visitorId: string): Promise<VisitorIdentity> {
+async function getIdentity(session: Session | null, visitorId: string): Promise<Omit<VisitorIdentity, 'activity'>> {
   const user = session?.user;
   if (!user) return { visitorId, displayName: 'Guest', avatarUrl: null, signedIn: false };
   const metadata = user.user_metadata || {};
@@ -60,14 +60,30 @@ function readVisitors(channel: RealtimeChannel): Visitor[] {
   return Array.from(unique.values());
 }
 
-export default function LiveVisitorPresence() {
+type Props = { toolName?: string | null; hidden?: boolean };
+
+export default function LiveVisitorPresence({ toolName = null, hidden = false }: Props) {
   const visitorId = useMemo(getVisitorId, []);
-  const [identity, setIdentity] = useState<VisitorIdentity>({ visitorId, displayName: 'Guest', avatarUrl: null, signedIn: false });
+  const [identity, setIdentity] = useState<Omit<VisitorIdentity, 'activity'>>({ visitorId, displayName: 'Guest', avatarUrl: null, signedIn: false });
+  const [activity, setActivity] = useState(toolName ? `Using ${toolName}…` : 'Browsing Homepage…');
   const channelRef = useRef<RealtimeChannel | null>(null);
   const [visitors, setVisitors] = useState<Visitor[]>([]);
   const [connected, setConnected] = useState(false);
   const [autoExpanded, setAutoExpanded] = useState(false);
   const [pinned, setPinned] = useState(false);
+  const [activeVisitorIndex, setActiveVisitorIndex] = useState(0);
+  const [typedLabel, setTypedLabel] = useState('');
+
+  useEffect(() => {
+    if (toolName) {
+      setActivity(`Using ${toolName}…`);
+      return;
+    }
+    const updateHomeActivity = () => setActivity(window.scrollY > 80 ? 'Exploring Homepage…' : 'Browsing Homepage…');
+    updateHomeActivity();
+    window.addEventListener('scroll', updateHomeActivity, { passive: true });
+    return () => window.removeEventListener('scroll', updateHomeActivity);
+  }, [toolName]);
 
   useEffect(() => {
     if (!supabase) return;
@@ -94,7 +110,7 @@ export default function LiveVisitorPresence() {
           const currentIdentity = await getIdentity(data.session, visitorId);
           if (!alive) return;
           setIdentity(currentIdentity);
-          await channel.track(currentIdentity);
+          await channel.track({ ...currentIdentity, activity });
           setVisitors(readVisitors(channel));
         } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
           setConnected(false);
@@ -111,8 +127,8 @@ export default function LiveVisitorPresence() {
   useEffect(() => {
     if (!connected) return;
     const channel = channelRef.current;
-    if (channel) void channel.track(identity);
-  }, [identity, connected]);
+    if (channel) void channel.track({ ...identity, activity });
+  }, [identity, activity, connected]);
 
   useEffect(() => {
     let expandTimer = 0, collapseTimer = 0, restartTimer = 0, alive = true;
@@ -136,12 +152,30 @@ export default function LiveVisitorPresence() {
     };
   }, []);
 
-  if (!supabase) return null;
+  useEffect(() => {
+    if (visitors.length < 2) { setActiveVisitorIndex(0); return; }
+    const timer = window.setInterval(() => setActiveVisitorIndex(index => (index + 1) % visitors.length), 4200);
+    return () => window.clearInterval(timer);
+  }, [visitors.length]);
+
+  const activeVisitor = visitors.length ? visitors[activeVisitorIndex % visitors.length] : null;
+  const activeLabel = activeVisitor
+    ? `${activeVisitor.signedIn ? activeVisitor.displayName : 'Guest'} · ${activeVisitor.activity || 'Browsing Homepage…'}`
+    : 'Waiting for visitors…';
+
+  useEffect(() => {
+    setTypedLabel('');
+    let index = 0;
+    const timer = window.setInterval(() => {
+      index += 1;
+      setTypedLabel(activeLabel.slice(0, index));
+      if (index >= activeLabel.length) window.clearInterval(timer);
+    }, 32);
+    return () => window.clearInterval(timer);
+  }, [activeLabel]);
+
+  if (!supabase || hidden) return null;
   const expanded = pinned || autoExpanded;
-  const signedInVisitors = visitors.filter((visitor) => visitor.signedIn);
-  const guestCount = visitors.filter((visitor) => !visitor.signedIn).length;
-  const visibleMembers = signedInVisitors.slice(0, 2);
-  const remainingMembers = Math.max(0, signedInVisitors.length - visibleMembers.length);
 
   return (
     <div className="live-presence-anchor" aria-live="polite">
@@ -156,24 +190,13 @@ export default function LiveVisitorPresence() {
             <strong>{connected ? visitors.length : '—'}</strong>
           </span>
           <span className="live-presence-people">
-            {connected ? (
+            {connected && activeVisitor ? (
               <>
-                {visibleMembers.map((visitor) => (
-                  <span className="live-presence-person" key={visitor.visitorId}>
-                    {visitor.avatarUrl ? <img src={visitor.avatarUrl} alt="" referrerPolicy="no-referrer" />
-                      : <span className="live-presence-avatar"><UserRound size={10} /></span>}
-                    <span>{visitor.displayName}</span>
-                  </span>
-                ))}
-                {guestCount > 0 && (
-                  <span className="live-presence-person" key="guest-group">
-                    <span className="live-presence-avatar"><UserRound size={10} /></span>
-                    <span>{guestCount === 1 ? 'Guest' : `Guests +${guestCount - 1}`}</span>
-                  </span>
-                )}
-                {remainingMembers > 0 && <span className="live-presence-more">+{remainingMembers}</span>}
+                {activeVisitor.avatarUrl ? <img className="live-presence-active-avatar" src={activeVisitor.avatarUrl} alt="" referrerPolicy="no-referrer" />
+                  : <span className="live-presence-avatar"><UserRound size={10} /></span>}
+                <span className="live-presence-activity" title={activeLabel}>{typedLabel}<i aria-hidden="true" /></span>
               </>
-            ) : <span className="live-presence-connecting">Connecting…</span>}
+            ) : <span className="live-presence-connecting">{connected ? 'No active visitors' : 'Connecting…'}</span>}
           </span>
         </span>
       </button>
