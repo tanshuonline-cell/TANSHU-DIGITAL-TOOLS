@@ -49,7 +49,7 @@ export default function PassportPhotoMakerPC({hi=false,onBack}:{hi?:boolean;onBa
   try{
    if(!aiModel)aiModel=(async()=>{
     const {pipeline}=await import('@huggingface/transformers');
-    const progress_callback=(x:any)=>{if(x?.progress!==undefined)setProgress(Math.max(3,Math.min(35,Math.round(x.progress*.35)));};
+    const progress_callback=(x:any)=>{if(x?.progress!==undefined)setProgress(Math.max(3,Math.min(35,Math.round(x.progress*.35))));};
     const gpu=(navigator as Navigator&{gpu?:{requestAdapter:()=>Promise<unknown>}}).gpu;
     const adapter=gpu?await gpu.requestAdapter().catch(()=>null):null;
     if(adapter){
