@@ -56,7 +56,7 @@ export default function PassportPhotoMakerPC({hi=false,onBack}:{hi?:boolean;onBa
      try{return await pipeline('background-removal','onnx-community/ormbg-ONNX',{device:'webgpu',dtype:'fp16',progress_callback});}
      catch(gpuError){console.warn('WebGPU background removal unavailable; using the compatible WASM model.',gpuError);}
     }
-    return await pipeline('background-removal','onnx-community/ormbg-ONNX',{device:'wasm',dtype:'q8',progress_callback});
+    return await pipeline('background-removal','onnx-community/ormbg-ONNX',{device:'wasm',dtype:'uint8',progress_callback});
    })();
    setProgress(38);setMessage(tr('AI is separating the person from the background…','AI व्यक्ति को बैकग्राउंड से अलग कर रहा है…'));
    const model=await aiModel;
@@ -64,28 +64,9 @@ export default function PassportPhotoMakerPC({hi=false,onBack}:{hi?:boolean;onBa
    const output=await model([cropped]);
    setProgress(88);
    const result=Array.isArray(output)?output[0]:output;
-   if(!result?.data||!result.width||!result.height||result.channels!==4||result.data.length!==result.width*result.height*4)throw new Error('The background model returned an unsupported image mask.');
-   const sourceImage=await loadImage(cropped);
-   const width=sourceImage.naturalWidth||sourceImage.width,height=sourceImage.naturalHeight||sourceImage.height;
-   const maskCanvas=document.createElement('canvas');maskCanvas.width=result.width;maskCanvas.height=result.height;
-   const maskCtx=maskCanvas.getContext('2d');if(!maskCtx)throw new Error('Canvas unavailable');
-   maskCtx.putImageData(new ImageData(new Uint8ClampedArray(result.data),result.width,result.height),0,0);
-   const outputCanvas=document.createElement('canvas');outputCanvas.width=width;outputCanvas.height=height;
-   const outputCtx=outputCanvas.getContext('2d');if(!outputCtx)throw new Error('Canvas unavailable');
-   outputCtx.drawImage(sourceImage,0,0,width,height);
-   const imageData=outputCtx.getImageData(0,0,width,height);
-   const maskScale=document.createElement('canvas');maskScale.width=width;maskScale.height=height;
-   const maskScaleCtx=maskScale.getContext('2d');if(!maskScaleCtx)throw new Error('Canvas unavailable');
-   maskScaleCtx.drawImage(maskCanvas,0,0,width,height);
-   const alphaData=maskScaleCtx.getImageData(0,0,width,height).data;
-   const pixels=imageData.data;
-   for(let i=0;i<pixels.length;i+=4){
-    const raw=alphaData[i+3]/255;
-    const t=Math.max(0,Math.min(1,(raw-.018)/.964));
-    const smooth=t*t*(3-2*t);
-    pixels[i+3]=Math.round(smooth*255);
-   }
-   outputCtx.putImageData(imageData,0,0);
+   if(!result||typeof result.toCanvas!=='function')throw new Error('The background model did not return a renderable transparent image.');
+   const outputCanvas=result.toCanvas();
+   if(!outputCanvas||!outputCanvas.width||!outputCanvas.height)throw new Error('The background model returned an empty image.');
    setRemoved(outputCanvas.toDataURL('image/png'));
    setProgress(100);
    setMessage(tr('Background removed. Choose a colour to preview it live behind the person.','बैकग्राउंड हट गया। व्यक्ति के पीछे रंग लाइव देखने के लिए कोई कलर चुनें।'));
