@@ -138,8 +138,10 @@ export default function LiveVisitorPresence() {
 
   if (!supabase) return null;
   const expanded = pinned || autoExpanded;
-  const visibleVisitors = visitors.slice(0, 2);
-  const remaining = Math.max(0, visitors.length - visibleVisitors.length);
+  const signedInVisitors = visitors.filter((visitor) => visitor.signedIn);
+  const guestCount = visitors.filter((visitor) => !visitor.signedIn).length;
+  const visibleMembers = signedInVisitors.slice(0, 2);
+  const remainingMembers = Math.max(0, signedInVisitors.length - visibleMembers.length);
 
   return (
     <div className="live-presence-anchor" aria-live="polite">
@@ -154,14 +156,24 @@ export default function LiveVisitorPresence() {
             <strong>{connected ? visitors.length : '—'}</strong>
           </span>
           <span className="live-presence-people">
-            {connected ? visibleVisitors.map((visitor) => (
-              <span className="live-presence-person" key={visitor.visitorId}>
-                {visitor.avatarUrl ? <img src={visitor.avatarUrl} alt="" referrerPolicy="no-referrer" />
-                  : <span className="live-presence-avatar"><UserRound size={10} /></span>}
-                <span>{visitor.signedIn ? visitor.displayName : 'Guest'}</span>
-              </span>
-            )) : <span className="live-presence-connecting">Connecting…</span>}
-            {remaining > 0 && <span className="live-presence-more">+{remaining}</span>}
+            {connected ? (
+              <>
+                {visibleMembers.map((visitor) => (
+                  <span className="live-presence-person" key={visitor.visitorId}>
+                    {visitor.avatarUrl ? <img src={visitor.avatarUrl} alt="" referrerPolicy="no-referrer" />
+                      : <span className="live-presence-avatar"><UserRound size={10} /></span>}
+                    <span>{visitor.displayName}</span>
+                  </span>
+                ))}
+                {guestCount > 0 && (
+                  <span className="live-presence-person" key="guest-group">
+                    <span className="live-presence-avatar"><UserRound size={10} /></span>
+                    <span>{guestCount === 1 ? 'Guest' : `Guests +${guestCount - 1}`}</span>
+                  </span>
+                )}
+                {remainingMembers > 0 && <span className="live-presence-more">+{remainingMembers}</span>}
+              </>
+            ) : <span className="live-presence-connecting">Connecting…</span>}
           </span>
         </span>
       </button>
