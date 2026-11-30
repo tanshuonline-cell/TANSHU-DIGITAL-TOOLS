@@ -2402,3 +2402,22 @@ body:has(.ipm-pc-edition)::-webkit-scrollbar {
     margin-inline:0!important;
   }
 }
+
+
+/* Passport background step: keep the selected background inside the full photo canvas.
+   Older desktop/mobile preview rules inset the photo image by 3.5%, exposing the
+   frame background around the portrait instead of behind its transparent pixels. */
+.ipm-pc-edition .ipm-bg-photo-frame > .ipm-bg-original-image,
+.ipm-pc-edition .ipm-bg-photo-frame > .ipm-bg-cutout-image,
+.ipm-pc-edition .ipm-bg-photo-frame > .ipm-bg-backdrop-image {
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:fill!important;
+}
+.ipm-pc-edition .ipm-bg-photo-frame .ipm-bg-compare-layer img {
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:fill!important;
+}
