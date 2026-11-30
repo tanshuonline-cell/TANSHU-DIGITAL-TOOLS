@@ -1,6 +1,6 @@
 .live-presence-anchor{position:relative;z-index:119}
 .live-presence-card{
-  position:fixed;left:14px;right:auto;bottom:16px;z-index:119;display:flex;align-items:center;gap:8px;
+  position:fixed;right:14px;left:auto;top:calc(42% - 62px);bottom:auto;z-index:119;display:flex;align-items:center;gap:8px;
   width:194px;height:54px;min-height:54px;padding:6px 9px;overflow:hidden;
   border:1px solid color-mix(in srgb,var(--border,#d8dee8) 78%,transparent);border-radius:3px;
   background:color-mix(in srgb,var(--panel,#fff) 64%,transparent);color:var(--text,#18243a);
@@ -25,5 +25,5 @@
 .live-presence-person>span:last-child{overflow:hidden;text-overflow:ellipsis;max-width:62px}
 .live-presence-person img,.live-presence-avatar{display:grid;place-items:center;flex:0 0 16px;width:16px;height:16px;border-radius:50%;object-fit:cover;background:color-mix(in srgb,var(--text,#18243a) 8%,transparent);color:var(--muted,#718096)}
 .live-presence-more,.live-presence-connecting{font-size:9px;color:var(--muted,#718096);white-space:nowrap}
-@media(max-width:640px){.live-presence-card{right:auto;left:9px;bottom:calc(78px + env(safe-area-inset-bottom));width:184px;height:50px;min-height:50px}.live-presence-card.is-collapsed{width:36px;height:36px;min-height:36px}.live-presence-card.is-collapsed .live-presence-orb{flex-basis:36px;width:36px;height:36px}}
+@media(max-width:640px){.live-presence-card{right:9px;left:auto;top:auto;bottom:calc(78px + 56px + env(safe-area-inset-bottom));width:184px;height:50px;min-height:50px}.live-presence-card.is-collapsed{width:36px;height:36px;min-height:36px}.live-presence-card.is-collapsed .live-presence-orb{flex-basis:36px;width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.live-presence-card,.live-presence-details{transition:none!important}}
