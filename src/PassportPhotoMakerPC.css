@@ -2421,3 +2421,4 @@ body:has(.ipm-pc-edition)::-webkit-scrollbar {
   height:100%!important;
   object-fit:fill!important;
 }
+\n/* Signature-only crop and background controls; scoped to the PC signature step. */\n.ipm-pc-edition .ipm-signature-settings .ipm-sign-crop-controls{margin:10px 0;padding:9px 10px;border:1px solid #e8ece9;border-radius:9px;background:#f8faf8}\n.ipm-pc-edition .ipm-signature-settings .ipm-sign-crop-controls>b{display:block;margin-bottom:7px;color:#31483a;font-size:10px}\n.ipm-pc-edition .ipm-signature-settings .ipm-sign-crop-controls .ipm-range{margin:8px 0;font-size:9px}\n.ipm-pc-edition .ipm-signature-settings .ipm-color select{max-width:150px;padding:6px 8px;border:1px solid #dfe5e8;border-radius:6px;background:#fff;color:#27323e;font-size:10px}\n.ipm-pc-edition .ipm-signature-settings .ipm-color input[type=color]{width:42px;height:28px}\n
