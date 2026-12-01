@@ -2437,3 +2437,69 @@ body:has(.ipm-pc-edition)::-webkit-scrollbar {
 .ipm-pc-edition .ipm-signature-settings .ipm-sign-crop-handle.right{right:-7px;top:calc(50% - 6px);cursor:ew-resize}
 .ipm-pc-edition .ipm-signature-settings .ipm-sign-crop-handle.top{top:-7px;left:calc(50% - 6px);cursor:ns-resize}
 .ipm-pc-edition .ipm-signature-settings .ipm-sign-crop-handle.bottom{bottom:-7px;left:calc(50% - 6px);cursor:ns-resize}
+
+
+/* PC print-sheet toolbar: move the existing single-photo switch into the header.
+   Keep the checkbox state and output branch unchanged; only its presentation moves. */
+.ipm-pc-edition .ipm-sheet-grid>.ipm-sheet-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  min-height:0!important;
+}
+.ipm-pc-edition .ipm-sheet-head{
+  display:grid!important;
+  grid-template-columns:minmax(150px,1fr) auto auto auto!important;
+  align-items:center!important;
+  gap:12px!important;
+  flex:0 0 auto!important;
+  margin:-21px -21px 7.56px!important;
+  padding:13px 18px!important;
+  min-height:58px!important;
+  border-bottom:2px solid #a71919!important;
+  background:linear-gradient(105deg,#a71919 0%,#c62828 38%,#6f1717 100%)!important;
+  color:#fff!important;
+}
+.ipm-pc-edition .ipm-sheet-head>div:first-child{min-width:0}
+.ipm-pc-edition .ipm-sheet-head b{color:#fff!important}
+.ipm-pc-edition .ipm-sheet-head small,
+.ipm-pc-edition .ipm-sheet-head>span{color:#fff1f1!important}
+.ipm-pc-edition .ipm-sheet-head>span{margin:0!important;white-space:nowrap}
+.ipm-pc-edition .ipm-sheet-head .ipm-single-toggle-toolbar{
+  width:auto!important;max-width:none!important;
+  margin:0!important;padding:5px 8px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;white-space:nowrap!important;
+  border:1px solid #ffffff70!important;border-radius:7px!important;
+  background:#ffffff18!important;color:#fff!important;
+  font-size:10px!important;font-weight:750!important;
+}
+.ipm-pc-edition .ipm-single-toggle-toolbar input{
+  width:15px!important;height:15px!important;flex:none!important;
+  margin:0!important;accent-color:#fff!important;
+}
+.ipm-pc-edition .ipm-sheet-zoom{margin:0!important;padding:0!important;white-space:nowrap}
+.ipm-pc-edition .ipm-sheet-scroll{
+  flex:1 1 0!important;width:100%!important;height:0!important;
+  min-height:120px!important;max-height:none!important;
+  overflow:auto!important;overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-x pan-y!important;
+}
+.ipm-pc-edition .ipm-sheet-panel>.ipm-page-nav,
+.ipm-pc-edition .ipm-sheet-panel>.ipm-sheet-foot{flex:0 0 auto!important}
+@media(max-width:900px){
+  .ipm-pc-edition .ipm-sheet-head{
+    grid-template-columns:minmax(0,1fr) auto!important;
+    gap:8px!important;align-items:center!important;
+  }
+  .ipm-pc-edition .ipm-sheet-head>span{grid-column:1;grid-row:2;white-space:normal}
+  .ipm-pc-edition .ipm-sheet-head .ipm-single-toggle-toolbar{grid-column:2;grid-row:1}
+  .ipm-pc-edition .ipm-sheet-head .ipm-sheet-zoom{grid-column:2;grid-row:2;justify-self:end}
+  .ipm-pc-edition .ipm-sheet-scroll{min-height:180px!important}
+}
+@media(max-width:520px){
+  .ipm-pc-edition .ipm-sheet-head{padding:10px 12px!important;gap:7px!important}
+  .ipm-pc-edition .ipm-sheet-head .ipm-single-toggle-toolbar{font-size:9px!important;padding:5px!important}
+  .ipm-pc-edition .ipm-sheet-head>span{font-size:8px!important}
+}
