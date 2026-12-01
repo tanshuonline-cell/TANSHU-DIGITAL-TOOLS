@@ -2503,3 +2503,88 @@ body:has(.ipm-pc-edition)::-webkit-scrollbar {
   .ipm-pc-edition .ipm-sheet-head .ipm-single-toggle-toolbar{font-size:9px!important;padding:5px!important}
   .ipm-pc-edition .ipm-sheet-head>span{font-size:8px!important}
 }
+
+
+/* Keep Crop, Background & Signature previews independently scrollable at every zoom.
+   These rules affect only the three PC preview workspaces, not their editing controls. */
+@media (min-width:901px) {
+  .ipm-pc-edition .ipm-crop-workspace,
+  .ipm-pc-edition .ipm-bg-workspace,
+  .ipm-pc-edition .ipm-signature-workspace {
+    min-height:0!important;
+    align-items:stretch!important;
+  }
+  .ipm-pc-edition .ipm-crop-preview-panel,
+  .ipm-pc-edition .ipm-bg-preview-panel,
+  .ipm-pc-edition .ipm-signature-preview-panel {
+    display:flex!important;
+    flex-direction:column!important;
+    min-height:0!important;
+    height:calc(100vh - 230px)!important;
+    max-height:none!important;
+    overflow:hidden!important;
+  }
+  .ipm-pc-edition .ipm-crop-stage-new,
+  .ipm-pc-edition .ipm-bg-stage,
+  .ipm-pc-edition .ipm-signature-stage {
+    flex:1 1 0!important;
+    height:0!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:auto!important;
+    overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+    touch-action:pan-x pan-y!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+  }
+  .ipm-pc-edition .ipm-crop-stage-new .ipm-crop-image-wrap,
+  .ipm-pc-edition .ipm-bg-stage .ipm-bg-photo-frame,
+  .ipm-pc-edition .ipm-signature-stage .ipm-signature-photo {
+    margin:auto!important;
+    flex:0 0 auto!important;
+  }
+  .ipm-pc-edition .ipm-crop-stage-new .ipm-crop-image-wrap {
+    transform-origin:top center!important;
+  }
+  .ipm-pc-edition .ipm-bg-stage .ipm-bg-photo-frame,
+  .ipm-pc-edition .ipm-signature-stage .ipm-signature-photo {
+    transform:scale(var(--ipm-preview-zoom,1))!important;
+    transform-origin:top center!important;
+    transition:transform .12s ease!important;
+  }
+}
+@media (max-width:900px) {
+  .ipm-pc-edition .ipm-crop-preview-panel,
+  .ipm-pc-edition .ipm-bg-preview-panel,
+  .ipm-pc-edition .ipm-signature-preview-panel {
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  .ipm-pc-edition .ipm-crop-stage-new,
+  .ipm-pc-edition .ipm-bg-stage,
+  .ipm-pc-edition .ipm-signature-stage {
+    max-height:70vh!important;
+    overflow:auto!important;
+    overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+    touch-action:pan-x pan-y!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+  }
+  .ipm-pc-edition .ipm-crop-stage-new .ipm-crop-image-wrap,
+  .ipm-pc-edition .ipm-bg-stage .ipm-bg-photo-frame,
+  .ipm-pc-edition .ipm-signature-stage .ipm-signature-photo {
+    margin:auto!important;
+    flex:0 0 auto!important;
+  }
+  .ipm-pc-edition .ipm-crop-stage-new .ipm-crop-image-wrap {
+    transform-origin:top center!important;
+  }
+  .ipm-pc-edition .ipm-bg-stage .ipm-bg-photo-frame,
+  .ipm-pc-edition .ipm-signature-stage .ipm-signature-photo {
+    transform:scale(var(--ipm-preview-zoom,1))!important;
+    transform-origin:top center!important;
+    transition:transform .12s ease!important;
+  }
+}
